@@ -88,16 +88,27 @@
 #define MIMI_LLM_MAX_TOKENS          4096
 #define MIMI_LLM_API_URL             "https://api.anthropic.com/v1/messages"
 #define MIMI_OPENAI_API_URL          "https://api.openai.com/v1/chat/completions"
+#define MIMI_OPENROUTER_API_URL      "https://openrouter.ai/api/v1/chat/completions"
 #define MIMI_LLM_API_VERSION         "2023-06-01"
 #define MIMI_LLM_STREAM_BUF_SIZE     (32 * 1024)
 #define MIMI_LLM_LOG_VERBOSE_PAYLOAD 0
 #define MIMI_LLM_LOG_PREVIEW_BYTES   160
+#define MIMI_LLM_MIN_VALID_EPOCH     1735689600 /* 2025-01-01T00:00:00Z */
+#define MIMI_LLM_HTTP_RETRY_MAX      2
+#define MIMI_LLM_HTTP_RETRY_BASE_MS  800
+#define MIMI_LLM_HTTP_RETRY_MAX_MS   5000
 
 /* Message Bus */
 #define MIMI_BUS_QUEUE_LEN           16
 #define MIMI_OUTBOUND_STACK          (12 * 1024)
 #define MIMI_OUTBOUND_PRIO           5
 #define MIMI_OUTBOUND_CORE           0
+
+/* Wi-Fi Onboarding Portal */
+#define MIMI_ONBOARD_MAX_SCAN        20
+#define MIMI_ONBOARD_AP_PREFIX       "MimiClaw-"
+#define MIMI_ONBOARD_HTTP_PORT       80
+#define MIMI_ONBOARD_DNS_STACK       (4 * 1024)
 
 /* Memory / SPIFFS */
 #define MIMI_SPIFFS_BASE             "/spiffs"
@@ -154,9 +165,3 @@
 #define MIMI_NVS_KEY_PROXY_PORT      "port"
 #define MIMI_NVS_KEY_PROXY_TYPE      "proxy_type"
 
-/* WiFi Onboarding (Captive Portal) */
-#define MIMI_ONBOARD_AP_PREFIX    "MimiClaw-"
-#define MIMI_ONBOARD_AP_PASS      ""          /* open network */
-#define MIMI_ONBOARD_HTTP_PORT    80
-#define MIMI_ONBOARD_DNS_STACK    (4 * 1024)
-#define MIMI_ONBOARD_MAX_SCAN     20

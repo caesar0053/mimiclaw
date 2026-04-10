@@ -4,6 +4,9 @@
 
 #include <string.h>
 #include <stdlib.h>
+#include <time.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "esp_log.h"
 #include "esp_http_client.h"
 #include "esp_crt_bundle.h"
@@ -17,10 +20,79 @@ static const char *TAG = "llm";
 #define LLM_MODEL_MAX_LEN   64
 #define LLM_DUMP_MAX_BYTES   (16 * 1024)
 #define LLM_DUMP_CHUNK_BYTES 320
+#define LLM_OPENROUTER_FALLBACK_COUNT 2
 
 static char s_api_key[LLM_API_KEY_MAX_LEN] = {0};
 static char s_model[LLM_MODEL_MAX_LEN] = MIMI_LLM_DEFAULT_MODEL;
 static char s_provider[16] = MIMI_LLM_PROVIDER_DEFAULT;
+
+static const char *s_openrouter_fallback_models[LLM_OPENROUTER_FALLBACK_COUNT] = {
+    "openai/gpt-oss-20b:free",
+    "minimax/minimax-m2.5:free",
+};
+
+typedef struct {
+    const char *name;
+    const char *url;
+    const char *host;
+    const char *path;
+    bool uses_openai_schema;
+    bool uses_bearer_auth;
+} llm_provider_cfg_t;
+
+static const llm_provider_cfg_t s_provider_cfgs[] = {
+    {
+        .name = "anthropic",
+        .url = MIMI_LLM_API_URL,
+        .host = "api.anthropic.com",
+        .path = "/v1/messages",
+        .uses_openai_schema = false,
+        .uses_bearer_auth = false,
+    },
+    {
+        .name = "openai",
+        .url = MIMI_OPENAI_API_URL,
+        .host = "api.openai.com",
+        .path = "/v1/chat/completions",
+        .uses_openai_schema = true,
+        .uses_bearer_auth = true,
+    },
+    {
+        .name = "openrouter",
+        .url = MIMI_OPENROUTER_API_URL,
+        .host = "openrouter.ai",
+        .path = "/v1/chat/completions",
+        .uses_openai_schema = true,
+        .uses_bearer_auth = true,
+    },
+};
+
+static const llm_provider_cfg_t *llm_get_provider_cfg(void)
+{
+    for (size_t i = 0; i < sizeof(s_provider_cfgs) / sizeof(s_provider_cfgs[0]); i++) {
+        if (strcmp(s_provider, s_provider_cfgs[i].name) == 0) {
+            return &s_provider_cfgs[i];
+        }
+    }
+    return &s_provider_cfgs[0]; /* anthropic fallback */
+}
+
+static bool llm_time_is_valid(void)
+{
+    return time(NULL) >= (time_t)MIMI_LLM_MIN_VALID_EPOCH;
+}
+
+static bool model_looks_openrouter(const char *model)
+{
+    /* OpenRouter model IDs are usually vendor/model, e.g. minimax/minimax-m2.5:free */
+    return model && strchr(model, '/') != NULL;
+}
+
+static bool api_key_looks_openrouter(const char *api_key)
+{
+    /* Common OpenRouter key prefix: sk-or-... */
+    return api_key && strncmp(api_key, "sk-or-", 6) == 0;
+}
 
 static void llm_log_payload(const char *label, const char *payload)
 {
@@ -184,22 +256,46 @@ static esp_err_t http_event_handler(esp_http_client_event_t *evt)
 
 static bool provider_is_openai(void)
 {
-    return strcmp(s_provider, "openai") == 0;
+    return llm_get_provider_cfg()->uses_openai_schema;
+}
+
+static bool provider_is_openrouter(void)
+{
+    return strcmp(s_provider, "openrouter") == 0;
 }
 
 static const char *llm_api_url(void)
 {
-    return provider_is_openai() ? MIMI_OPENAI_API_URL : MIMI_LLM_API_URL;
+    return llm_get_provider_cfg()->url;
 }
 
 static const char *llm_api_host(void)
 {
-    return provider_is_openai() ? "api.openai.com" : "api.anthropic.com";
+    return llm_get_provider_cfg()->host;
 }
 
 static const char *llm_api_path(void)
 {
-    return provider_is_openai() ? "/v1/chat/completions" : "/v1/messages";
+    return llm_get_provider_cfg()->path;
+}
+
+static void llm_apply_http_auth_headers(esp_http_client_handle_t client)
+{
+    const llm_provider_cfg_t *cfg = llm_get_provider_cfg();
+    if (cfg->uses_bearer_auth) {
+        if (s_api_key[0]) {
+            char auth[LLM_API_KEY_MAX_LEN + 16];
+            snprintf(auth, sizeof(auth), "Bearer %s", s_api_key);
+            esp_http_client_set_header(client, "Authorization", auth);
+        }
+        if (strcmp(cfg->name, "openrouter") == 0) {
+            esp_http_client_set_header(client, "HTTP-Referer", "https://github.com/mimiclaw");
+            esp_http_client_set_header(client, "X-Title", "MimiClaw");
+        }
+    } else {
+        esp_http_client_set_header(client, "x-api-key", s_api_key);
+        esp_http_client_set_header(client, "anthropic-version", MIMI_LLM_API_VERSION);
+    }
 }
 
 /* ── Init ─────────────────────────────────────────────────────── */
@@ -238,6 +334,17 @@ esp_err_t llm_proxy_init(void)
         nvs_close(nvs);
     }
 
+    /* Auto-fix common misconfiguration:
+     * model/api-key indicates OpenRouter, but provider still left as anthropic default.
+     */
+    if (strcmp(s_provider, "anthropic") == 0 &&
+        (model_looks_openrouter(s_model) || api_key_looks_openrouter(s_api_key))) {
+        safe_copy(s_provider, sizeof(s_provider), "openrouter");
+        ESP_LOGW(TAG,
+                 "Provider auto-switched to openrouter (model/key suggests OpenRouter). "
+                 "You can override via CLI: set_model_provider anthropic|openai|openrouter");
+    }
+
     if (s_api_key[0]) {
         ESP_LOGI(TAG, "LLM proxy initialized (provider: %s, model: %s)", s_provider, s_model);
     } else {
@@ -265,16 +372,8 @@ static esp_err_t llm_http_direct(const char *post_data, resp_buf_t *rb, int *out
 
     esp_http_client_set_method(client, HTTP_METHOD_POST);
     esp_http_client_set_header(client, "Content-Type", "application/json");
-    if (provider_is_openai()) {
-        if (s_api_key[0]) {
-            char auth[LLM_API_KEY_MAX_LEN + 16];
-            snprintf(auth, sizeof(auth), "Bearer %s", s_api_key);
-            esp_http_client_set_header(client, "Authorization", auth);
-        }
-    } else {
-        esp_http_client_set_header(client, "x-api-key", s_api_key);
-        esp_http_client_set_header(client, "anthropic-version", MIMI_LLM_API_VERSION);
-    }
+    llm_apply_http_auth_headers(client);
+    
     esp_http_client_set_post_field(client, post_data, strlen(post_data));
 
     esp_err_t err = esp_http_client_perform(client);
@@ -293,12 +392,25 @@ static esp_err_t llm_http_via_proxy(const char *post_data, resp_buf_t *rb, int *
     int body_len = strlen(post_data);
     char header[1024];
     int hlen = 0;
-    if (provider_is_openai()) {
+    
+    /* Build HTTP headers based on provider */
+    if (strcmp(s_provider, "openai") == 0) {
         hlen = snprintf(header, sizeof(header),
             "POST %s HTTP/1.1\r\n"
             "Host: %s\r\n"
             "Content-Type: application/json\r\n"
             "Authorization: Bearer %s\r\n"
+            "Content-Length: %d\r\n"
+            "Connection: close\r\n\r\n",
+            llm_api_path(), llm_api_host(), s_api_key, body_len);
+    } else if (strcmp(s_provider, "openrouter") == 0) {
+        hlen = snprintf(header, sizeof(header),
+            "POST %s HTTP/1.1\r\n"
+            "Host: %s\r\n"
+            "Content-Type: application/json\r\n"
+            "Authorization: Bearer %s\r\n"
+            "HTTP-Referer: https://github.com/mimiclaw\r\n"
+            "X-Title: MimiClaw\r\n"
             "Content-Length: %d\r\n"
             "Connection: close\r\n\r\n",
             llm_api_path(), llm_api_host(), s_api_key, body_len);
@@ -352,6 +464,94 @@ static esp_err_t llm_http_via_proxy(const char *post_data, resp_buf_t *rb, int *
     return ESP_OK;
 }
 
+static esp_err_t llm_preflight_check(void)
+{
+    if (s_api_key[0] == '\0') {
+        ESP_LOGE(TAG, "LLM preflight failed: API key is empty");
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    if (!llm_time_is_valid()) {
+        ESP_LOGE(TAG,
+                 "LLM preflight failed: system time invalid (epoch=%lld < %d). "
+                 "TLS cert verification may fail",
+                 (long long)time(NULL),
+                 (int)MIMI_LLM_MIN_VALID_EPOCH);
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    return ESP_OK;
+}
+
+static bool llm_should_retry(esp_err_t err, int status)
+{
+    if (err != ESP_OK) {
+        return (err == ESP_ERR_HTTP_CONNECT ||
+                err == ESP_ERR_HTTP_FETCH_HEADER ||
+                err == ESP_ERR_HTTP_EAGAIN ||
+                err == ESP_ERR_HTTP_CONNECTION_CLOSED ||
+                err == ESP_ERR_HTTP_WRITE_DATA ||
+                err == ESP_ERR_TIMEOUT);
+    }
+
+    if (status == 408 || status == 425 || status == 429) return true;
+    if (status >= 500 && status < 600) return true;
+    return false;
+}
+
+static esp_err_t llm_http_call(const char *post_data, resp_buf_t *rb, int *out_status);
+
+static int llm_retry_backoff_ms(int attempt)
+{
+    int ms = MIMI_LLM_HTTP_RETRY_BASE_MS;
+    for (int i = 1; i < attempt; i++) {
+        if (ms >= MIMI_LLM_HTTP_RETRY_MAX_MS / 2) {
+            ms = MIMI_LLM_HTTP_RETRY_MAX_MS;
+            break;
+        }
+        ms *= 2;
+    }
+    if (ms > MIMI_LLM_HTTP_RETRY_MAX_MS) ms = MIMI_LLM_HTTP_RETRY_MAX_MS;
+    return ms;
+}
+
+static esp_err_t llm_http_call_with_retry(const char *post_data, resp_buf_t *rb, int *out_status)
+{
+    esp_err_t last_err = ESP_FAIL;
+    int status = 0;
+
+    for (int attempt = 1; attempt <= (MIMI_LLM_HTTP_RETRY_MAX + 1); attempt++) {
+        rb->len = 0;
+        if (rb->data && rb->cap > 0) rb->data[0] = '\0';
+        status = 0;
+
+        last_err = llm_http_call(post_data, rb, &status);
+        *out_status = status;
+
+        if (!llm_should_retry(last_err, status)) {
+            return last_err;
+        }
+
+        if (attempt > MIMI_LLM_HTTP_RETRY_MAX) {
+            return last_err;
+        }
+
+        int backoff_ms = llm_retry_backoff_ms(attempt);
+        ESP_LOGW(TAG,
+                 "LLM call retry %d/%d after err=%s status=%d provider=%s host=%s backoff=%dms",
+                 attempt,
+                 MIMI_LLM_HTTP_RETRY_MAX,
+                 esp_err_to_name(last_err),
+                 status,
+                 s_provider,
+                 llm_api_host(),
+                 backoff_ms);
+        vTaskDelay(pdMS_TO_TICKS(backoff_ms));
+    }
+
+    return last_err;
+}
+
 /* ── Shared HTTP dispatch ─────────────────────────────────────── */
 
 static esp_err_t llm_http_call(const char *post_data, resp_buf_t *rb, int *out_status)
@@ -361,6 +561,63 @@ static esp_err_t llm_http_call(const char *post_data, resp_buf_t *rb, int *out_s
     } else {
         return llm_http_direct(post_data, rb, out_status);
     }
+}
+
+typedef enum {
+    LLM_ATTEMPT_OUTCOME_SUCCESS = 0,
+    LLM_ATTEMPT_OUTCOME_RETRY_SAME_MODEL,
+    LLM_ATTEMPT_OUTCOME_TRY_NEXT_MODEL,
+    LLM_ATTEMPT_OUTCOME_FAIL,
+} llm_attempt_outcome_t;
+
+static bool llm_model_in_list(const char *model, const char **models, size_t count)
+{
+    if (!model || !model[0]) return false;
+    for (size_t i = 0; i < count; i++) {
+        if (models[i] && strcmp(model, models[i]) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static size_t llm_collect_model_candidates(const char **models, size_t max_models)
+{
+    size_t count = 0;
+    if (max_models == 0) return 0;
+
+    models[count++] = s_model;
+    if (!provider_is_openrouter()) return count;
+
+    for (size_t i = 0; i < LLM_OPENROUTER_FALLBACK_COUNT && count < max_models; i++) {
+        const char *candidate = s_openrouter_fallback_models[i];
+        if (!candidate || !candidate[0]) continue;
+        if (llm_model_in_list(candidate, models, count)) continue;
+        models[count++] = candidate;
+    }
+    return count;
+}
+
+static llm_attempt_outcome_t llm_classify_attempt_result(esp_err_t err,
+                                                         int status,
+                                                         bool parse_failed,
+                                                         bool empty_response)
+{
+    if (err != ESP_OK) {
+        return llm_should_retry(err, status) ? LLM_ATTEMPT_OUTCOME_TRY_NEXT_MODEL
+                                             : LLM_ATTEMPT_OUTCOME_FAIL;
+    }
+
+    if (status != 200) {
+        return llm_should_retry(err, status) ? LLM_ATTEMPT_OUTCOME_TRY_NEXT_MODEL
+                                             : LLM_ATTEMPT_OUTCOME_FAIL;
+    }
+
+    if (parse_failed || empty_response) {
+        return LLM_ATTEMPT_OUTCOME_TRY_NEXT_MODEL;
+    }
+
+    return LLM_ATTEMPT_OUTCOME_SUCCESS;
 }
 
 static cJSON *convert_tools_openai(const char *tools_json)
@@ -552,221 +809,256 @@ esp_err_t llm_chat_tools(const char *system_prompt,
                          const char *tools_json,
                          llm_response_t *resp)
 {
-    memset(resp, 0, sizeof(*resp));
+    esp_err_t preflight = llm_preflight_check();
+    if (preflight != ESP_OK) return preflight;
 
-    if (s_api_key[0] == '\0') return ESP_ERR_INVALID_STATE;
+    const char *candidate_models[1 + LLM_OPENROUTER_FALLBACK_COUNT] = {0};
+    size_t candidate_count = llm_collect_model_candidates(candidate_models,
+                                                          sizeof(candidate_models) / sizeof(candidate_models[0]));
+    esp_err_t last_err = ESP_FAIL;
 
-    /* Build request body (non-streaming) */
-    cJSON *body = cJSON_CreateObject();
-    cJSON_AddStringToObject(body, "model", s_model);
-    if (provider_is_openai()) {
-        cJSON_AddNumberToObject(body, "max_completion_tokens", MIMI_LLM_MAX_TOKENS);
-    } else {
-        cJSON_AddNumberToObject(body, "max_tokens", MIMI_LLM_MAX_TOKENS);
-    }
+    for (size_t idx = 0; idx < candidate_count; idx++) {
+        const char *model = candidate_models[idx];
+        bool parse_failed = false;
+        bool empty_response = false;
+        int status = 0;
 
-    if (provider_is_openai()) {
-        cJSON *openai_msgs = convert_messages_openai(system_prompt, messages);
-        cJSON_AddItemToObject(body, "messages", openai_msgs);
+        memset(resp, 0, sizeof(*resp));
 
-        if (tools_json) {
-            cJSON *tools = convert_tools_openai(tools_json);
-            if (tools) {
-                cJSON_AddItemToObject(body, "tools", tools);
-                cJSON_AddStringToObject(body, "tool_choice", "auto");
-            }
+        cJSON *body = cJSON_CreateObject();
+        cJSON_AddStringToObject(body, "model", model);
+        if (provider_is_openai()) {
+            cJSON_AddNumberToObject(body, "max_completion_tokens", MIMI_LLM_MAX_TOKENS);
+        } else {
+            cJSON_AddNumberToObject(body, "max_tokens", MIMI_LLM_MAX_TOKENS);
         }
-    } else {
-        cJSON_AddStringToObject(body, "system", system_prompt);
 
-        /* Deep-copy messages so caller keeps ownership */
-        cJSON *msgs_copy = cJSON_Duplicate(messages, 1);
-        cJSON_AddItemToObject(body, "messages", msgs_copy);
+        if (provider_is_openai()) {
+            cJSON *openai_msgs = convert_messages_openai(system_prompt, messages);
+            cJSON_AddItemToObject(body, "messages", openai_msgs);
 
-        /* Add tools array if provided */
-        if (tools_json) {
-            cJSON *tools = cJSON_Parse(tools_json);
-            if (tools) {
-                cJSON_AddItemToObject(body, "tools", tools);
-            }
-        }
-    }
-
-    char *post_data = cJSON_PrintUnformatted(body);
-    cJSON_Delete(body);
-    if (!post_data) return ESP_ERR_NO_MEM;
-
-    ESP_LOGI(TAG, "Calling LLM API with tools (provider: %s, model: %s, body: %d bytes)",
-             s_provider, s_model, (int)strlen(post_data));
-    llm_log_payload("LLM tools request", post_data);
-
-    /* HTTP call */
-    resp_buf_t rb;
-    if (resp_buf_init(&rb, MIMI_LLM_STREAM_BUF_SIZE) != ESP_OK) {
-        free(post_data);
-        return ESP_ERR_NO_MEM;
-    }
-
-    int status = 0;
-    esp_err_t err = llm_http_call(post_data, &rb, &status);
-    free(post_data);
-
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "HTTP request failed: %s", esp_err_to_name(err));
-        llm_log_payload("LLM tools partial response", rb.data);
-        resp_buf_free(&rb);
-        return err;
-    }
-
-    llm_log_payload("LLM tools raw response", rb.data);
-
-    if (status != 200) {
-        ESP_LOGE(TAG, "API error %d: %.500s", status, rb.data ? rb.data : "");
-        resp_buf_free(&rb);
-        return ESP_FAIL;
-    }
-
-    /* Parse full JSON response */
-    cJSON *root = cJSON_Parse(rb.data);
-    resp_buf_free(&rb);
-
-    if (!root) {
-        ESP_LOGE(TAG, "Failed to parse API response JSON");
-        return ESP_FAIL;
-    }
-
-    if (provider_is_openai()) {
-        cJSON *choices = cJSON_GetObjectItem(root, "choices");
-        cJSON *choice0 = choices && cJSON_IsArray(choices) ? cJSON_GetArrayItem(choices, 0) : NULL;
-        if (choice0) {
-            cJSON *finish = cJSON_GetObjectItem(choice0, "finish_reason");
-            if (finish && cJSON_IsString(finish)) {
-                resp->tool_use = (strcmp(finish->valuestring, "tool_calls") == 0);
-            }
-
-            cJSON *message = cJSON_GetObjectItem(choice0, "message");
-            if (message) {
-                cJSON *content = cJSON_GetObjectItem(message, "content");
-                if (content && cJSON_IsString(content)) {
-                    size_t tlen = strlen(content->valuestring);
-                    resp->text = calloc(1, tlen + 1);
-                    if (resp->text) {
-                        memcpy(resp->text, content->valuestring, tlen);
-                        resp->text_len = tlen;
-                    }
+            if (tools_json) {
+                cJSON *tools = convert_tools_openai(tools_json);
+                if (tools) {
+                    cJSON_AddItemToObject(body, "tools", tools);
+                    cJSON_AddStringToObject(body, "tool_choice", "auto");
                 }
+            }
+        } else {
+            cJSON_AddStringToObject(body, "system", system_prompt);
 
-                cJSON *tool_calls = cJSON_GetObjectItem(message, "tool_calls");
-                if (tool_calls && cJSON_IsArray(tool_calls)) {
-                    cJSON *tc;
-                    cJSON_ArrayForEach(tc, tool_calls) {
-                        if (resp->call_count >= MIMI_MAX_TOOL_CALLS) break;
-                        llm_tool_call_t *call = &resp->calls[resp->call_count];
-                        cJSON *id = cJSON_GetObjectItem(tc, "id");
-                        cJSON *func = cJSON_GetObjectItem(tc, "function");
-                        if (id && cJSON_IsString(id)) {
-                            strncpy(call->id, id->valuestring, sizeof(call->id) - 1);
+            cJSON *msgs_copy = cJSON_Duplicate(messages, 1);
+            cJSON_AddItemToObject(body, "messages", msgs_copy);
+
+            if (tools_json) {
+                cJSON *tools = cJSON_Parse(tools_json);
+                if (tools) {
+                    cJSON_AddItemToObject(body, "tools", tools);
+                }
+            }
+        }
+
+        char *post_data = cJSON_PrintUnformatted(body);
+        cJSON_Delete(body);
+        if (!post_data) {
+            return ESP_ERR_NO_MEM;
+        }
+
+        ESP_LOGI(TAG, "Calling LLM API with tools (provider: %s, model: %s, body: %d bytes)",
+                 s_provider, model, (int)strlen(post_data));
+        llm_log_payload("LLM tools request", post_data);
+
+        resp_buf_t rb;
+        if (resp_buf_init(&rb, MIMI_LLM_STREAM_BUF_SIZE) != ESP_OK) {
+            free(post_data);
+            return ESP_ERR_NO_MEM;
+        }
+
+        last_err = llm_http_call_with_retry(post_data, &rb, &status);
+        free(post_data);
+
+        if (last_err != ESP_OK) {
+            ESP_LOGE(TAG,
+                     "HTTP request failed: err=%s provider=%s host=%s proxy=%s model=%s",
+                     esp_err_to_name(last_err),
+                     s_provider,
+                     llm_api_host(),
+                     http_proxy_is_enabled() ? "on" : "off",
+                     model);
+            if (last_err == ESP_ERR_HTTP_CONNECT) {
+                ESP_LOGE(TAG,
+                         "Connect/TLS failure. If you see cert verify errors, check system time and certificate chain");
+            }
+            llm_log_payload("LLM tools partial response", rb.data);
+        } else {
+            llm_log_payload("LLM tools raw response", rb.data);
+        }
+
+        if (last_err == ESP_OK && status == 200) {
+            cJSON *root = cJSON_Parse(rb.data);
+            if (!root) {
+                ESP_LOGE(TAG, "Failed to parse API response JSON (model=%s)", model);
+                parse_failed = true;
+            } else {
+                if (provider_is_openai()) {
+                    cJSON *choices = cJSON_GetObjectItem(root, "choices");
+                    cJSON *choice0 = choices && cJSON_IsArray(choices) ? cJSON_GetArrayItem(choices, 0) : NULL;
+                    if (choice0) {
+                        cJSON *finish = cJSON_GetObjectItem(choice0, "finish_reason");
+                        if (finish && cJSON_IsString(finish)) {
+                            resp->tool_use = (strcmp(finish->valuestring, "tool_calls") == 0);
                         }
-                        if (func) {
-                            cJSON *name = cJSON_GetObjectItem(func, "name");
-                            cJSON *args = cJSON_GetObjectItem(func, "arguments");
-                            if (name && cJSON_IsString(name)) {
-                                strncpy(call->name, name->valuestring, sizeof(call->name) - 1);
+
+                        cJSON *message = cJSON_GetObjectItem(choice0, "message");
+                        if (message) {
+                            cJSON *content = cJSON_GetObjectItem(message, "content");
+                            if (content && cJSON_IsString(content)) {
+                                size_t tlen = strlen(content->valuestring);
+                                resp->text = calloc(1, tlen + 1);
+                                if (resp->text) {
+                                    memcpy(resp->text, content->valuestring, tlen);
+                                    resp->text_len = tlen;
+                                }
                             }
-                            if (args && cJSON_IsString(args)) {
-                                call->input = strdup(args->valuestring);
-                                if (call->input) {
-                                    call->input_len = strlen(call->input);
+
+                            cJSON *tool_calls = cJSON_GetObjectItem(message, "tool_calls");
+                            if (tool_calls && cJSON_IsArray(tool_calls)) {
+                                cJSON *tc;
+                                cJSON_ArrayForEach(tc, tool_calls) {
+                                    if (resp->call_count >= MIMI_MAX_TOOL_CALLS) break;
+                                    llm_tool_call_t *call = &resp->calls[resp->call_count];
+                                    cJSON *id = cJSON_GetObjectItem(tc, "id");
+                                    cJSON *func = cJSON_GetObjectItem(tc, "function");
+                                    if (id && cJSON_IsString(id)) {
+                                        strncpy(call->id, id->valuestring, sizeof(call->id) - 1);
+                                    }
+                                    if (func) {
+                                        cJSON *name = cJSON_GetObjectItem(func, "name");
+                                        cJSON *args = cJSON_GetObjectItem(func, "arguments");
+                                        if (name && cJSON_IsString(name)) {
+                                            strncpy(call->name, name->valuestring, sizeof(call->name) - 1);
+                                        }
+                                        if (args && cJSON_IsString(args)) {
+                                            call->input = strdup(args->valuestring);
+                                            if (call->input) {
+                                                call->input_len = strlen(call->input);
+                                            }
+                                        }
+                                    }
+                                    resp->call_count++;
+                                }
+                                if (resp->call_count > 0) {
+                                    resp->tool_use = true;
                                 }
                             }
                         }
-                        resp->call_count++;
                     }
-                    if (resp->call_count > 0) {
-                        resp->tool_use = true;
+                } else {
+                    cJSON *stop_reason = cJSON_GetObjectItem(root, "stop_reason");
+                    if (stop_reason && cJSON_IsString(stop_reason)) {
+                        resp->tool_use = (strcmp(stop_reason->valuestring, "tool_use") == 0);
+                    }
+
+                    cJSON *content = cJSON_GetObjectItem(root, "content");
+                    if (content && cJSON_IsArray(content)) {
+                        size_t total_text = 0;
+                        cJSON *block;
+                        cJSON_ArrayForEach(block, content) {
+                            cJSON *btype = cJSON_GetObjectItem(block, "type");
+                            if (btype && strcmp(btype->valuestring, "text") == 0) {
+                                cJSON *text = cJSON_GetObjectItem(block, "text");
+                                if (text && cJSON_IsString(text)) {
+                                    total_text += strlen(text->valuestring);
+                                }
+                            }
+                        }
+
+                        if (total_text > 0) {
+                            resp->text = calloc(1, total_text + 1);
+                            if (resp->text) {
+                                cJSON_ArrayForEach(block, content) {
+                                    cJSON *btype = cJSON_GetObjectItem(block, "type");
+                                    if (!btype || strcmp(btype->valuestring, "text") != 0) continue;
+                                    cJSON *text = cJSON_GetObjectItem(block, "text");
+                                    if (!text || !cJSON_IsString(text)) continue;
+                                    size_t tlen = strlen(text->valuestring);
+                                    memcpy(resp->text + resp->text_len, text->valuestring, tlen);
+                                    resp->text_len += tlen;
+                                }
+                                resp->text[resp->text_len] = '\0';
+                            }
+                        }
+
+                        cJSON_ArrayForEach(block, content) {
+                            cJSON *btype = cJSON_GetObjectItem(block, "type");
+                            if (!btype || strcmp(btype->valuestring, "tool_use") != 0) continue;
+                            if (resp->call_count >= MIMI_MAX_TOOL_CALLS) break;
+
+                            llm_tool_call_t *call = &resp->calls[resp->call_count];
+
+                            cJSON *id = cJSON_GetObjectItem(block, "id");
+                            if (id && cJSON_IsString(id)) {
+                                strncpy(call->id, id->valuestring, sizeof(call->id) - 1);
+                            }
+
+                            cJSON *name = cJSON_GetObjectItem(block, "name");
+                            if (name && cJSON_IsString(name)) {
+                                strncpy(call->name, name->valuestring, sizeof(call->name) - 1);
+                            }
+
+                            cJSON *input = cJSON_GetObjectItem(block, "input");
+                            if (input) {
+                                char *input_str = cJSON_PrintUnformatted(input);
+                                if (input_str) {
+                                    call->input = input_str;
+                                    call->input_len = strlen(input_str);
+                                }
+                            }
+
+                            resp->call_count++;
+                        }
                     }
                 }
+
+                cJSON_Delete(root);
             }
+        } else if (last_err == ESP_OK && status != 200) {
+            ESP_LOGE(TAG, "API error %d: %.500s", status, rb.data ? rb.data : "");
         }
-    } else {
-        /* stop_reason */
-        cJSON *stop_reason = cJSON_GetObjectItem(root, "stop_reason");
-        if (stop_reason && cJSON_IsString(stop_reason)) {
-            resp->tool_use = (strcmp(stop_reason->valuestring, "tool_use") == 0);
+
+        resp_buf_free(&rb);
+
+        empty_response = (resp->text_len == 0 && resp->call_count == 0);
+        llm_attempt_outcome_t outcome = llm_classify_attempt_result(last_err,
+                                                                    status,
+                                                                    parse_failed,
+                                                                    empty_response);
+        if (outcome == LLM_ATTEMPT_OUTCOME_SUCCESS) {
+            ESP_LOGI(TAG, "Response: %d bytes text, %d tool calls, stop=%s",
+                     (int)resp->text_len, resp->call_count,
+                     resp->tool_use ? "tool_use" : "end_turn");
+            if (idx > 0) {
+                ESP_LOGW(TAG, "OpenRouter fallback succeeded with model: %s", model);
+            }
+            return ESP_OK;
         }
 
-        /* Iterate content blocks */
-        cJSON *content = cJSON_GetObjectItem(root, "content");
-        if (content && cJSON_IsArray(content)) {
-            /* Accumulate total text length first */
-            size_t total_text = 0;
-            cJSON *block;
-            cJSON_ArrayForEach(block, content) {
-                cJSON *btype = cJSON_GetObjectItem(block, "type");
-                if (btype && strcmp(btype->valuestring, "text") == 0) {
-                    cJSON *text = cJSON_GetObjectItem(block, "text");
-                    if (text && cJSON_IsString(text)) {
-                        total_text += strlen(text->valuestring);
-                    }
-                }
-            }
-
-            /* Allocate and copy text */
-            if (total_text > 0) {
-                resp->text = calloc(1, total_text + 1);
-                if (resp->text) {
-                    cJSON_ArrayForEach(block, content) {
-                        cJSON *btype = cJSON_GetObjectItem(block, "type");
-                        if (!btype || strcmp(btype->valuestring, "text") != 0) continue;
-                        cJSON *text = cJSON_GetObjectItem(block, "text");
-                        if (!text || !cJSON_IsString(text)) continue;
-                        size_t tlen = strlen(text->valuestring);
-                        memcpy(resp->text + resp->text_len, text->valuestring, tlen);
-                        resp->text_len += tlen;
-                    }
-                    resp->text[resp->text_len] = '\0';
-                }
-            }
-
-            /* Extract tool_use blocks */
-            cJSON_ArrayForEach(block, content) {
-                cJSON *btype = cJSON_GetObjectItem(block, "type");
-                if (!btype || strcmp(btype->valuestring, "tool_use") != 0) continue;
-                if (resp->call_count >= MIMI_MAX_TOOL_CALLS) break;
-
-                llm_tool_call_t *call = &resp->calls[resp->call_count];
-
-                cJSON *id = cJSON_GetObjectItem(block, "id");
-                if (id && cJSON_IsString(id)) {
-                    strncpy(call->id, id->valuestring, sizeof(call->id) - 1);
-                }
-
-                cJSON *name = cJSON_GetObjectItem(block, "name");
-                if (name && cJSON_IsString(name)) {
-                    strncpy(call->name, name->valuestring, sizeof(call->name) - 1);
-                }
-
-                cJSON *input = cJSON_GetObjectItem(block, "input");
-                if (input) {
-                    char *input_str = cJSON_PrintUnformatted(input);
-                    if (input_str) {
-                        call->input = input_str;
-                        call->input_len = strlen(input_str);
-                    }
-                }
-
-                resp->call_count++;
-            }
+        if (last_err == ESP_OK) {
+            last_err = ESP_FAIL;
         }
+
+        llm_response_free(resp);
+
+        if (outcome == LLM_ATTEMPT_OUTCOME_FAIL || idx + 1 >= candidate_count) {
+            break;
+        }
+
+        ESP_LOGW(TAG, "OpenRouter fallback: model %s unavailable, trying %s",
+                 model, candidate_models[idx + 1]);
     }
 
-    cJSON_Delete(root);
-
-    ESP_LOGI(TAG, "Response: %d bytes text, %d tool calls, stop=%s",
-             (int)resp->text_len, resp->call_count,
-             resp->tool_use ? "tool_use" : "end_turn");
-
-    return ESP_OK;
+    memset(resp, 0, sizeof(*resp));
+    return last_err;
 }
 
 /* ── NVS helpers ──────────────────────────────────────────────── */

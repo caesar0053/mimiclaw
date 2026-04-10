@@ -1,0 +1,8 @@
+Command: ninja flash
+CMake Error at run_serial_tool.cmake:67 (message):
+  
+  /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python;;/Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py/esptool/esptool.py;--chip;esp32s3
+  failed.
+
+
+

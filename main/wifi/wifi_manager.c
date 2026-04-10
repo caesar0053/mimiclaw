@@ -22,7 +22,6 @@ static const char *wifi_reason_to_str(wifi_err_reason_t reason)
     switch (reason) {
     case WIFI_REASON_AUTH_EXPIRE: return "AUTH_EXPIRE";
     case WIFI_REASON_AUTH_FAIL: return "AUTH_FAIL";
-    case WIFI_REASON_ASSOC_EXPIRE: return "ASSOC_EXPIRE";
     case WIFI_REASON_ASSOC_FAIL: return "ASSOC_FAIL";
     case WIFI_REASON_HANDSHAKE_TIMEOUT: return "HANDSHAKE_TIMEOUT";
     case WIFI_REASON_NO_AP_FOUND: return "NO_AP_FOUND";

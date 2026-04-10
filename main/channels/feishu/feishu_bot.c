@@ -12,6 +12,7 @@
 #include "esp_http_client.h"
 #include "esp_websocket_client.h"
 #include "esp_crt_bundle.h"
+#include "esp_transport_ws.h"
 #include "esp_timer.h"
 #include "esp_event.h"
 #include "nvs.h"
@@ -41,6 +42,16 @@ static int s_ws_reconnect_interval_ms = 30000;
 static int s_ws_reconnect_nonce_ms = 30000;
 static int s_ws_service_id = 0;
 static bool s_ws_connected = false;
+static esp_transport_handle_t s_ws_transport = NULL;
+
+/* ── Connection statistics ─────────────────────────────────── */
+static uint32_t s_ws_connect_count = 0;
+static uint32_t s_ws_disconnect_count = 0;
+static uint32_t s_ws_ping_sent_count = 0;
+static uint32_t s_ws_pong_received_count = 0;
+static int64_t s_ws_last_pong_time = 0;
+static int s_ws_consecutive_ping_misses = 0;
+static const int WS_MAX_PING_MISSES = 3;
 
 static void handle_message_event(cJSON *event);
 
@@ -96,6 +107,127 @@ static esp_err_t http_event_handler(esp_http_client_event_t *evt)
         memcpy(resp->buf + resp->len, evt->data, evt->data_len);
         resp->len += evt->data_len;
         resp->buf[resp->len] = '\0';
+    }
+    return ESP_OK;
+}
+
+static esp_err_t http_resp_append(http_resp_t *resp, const char *data, size_t data_len)
+{
+    if (resp->len + data_len >= resp->cap) {
+        size_t new_cap = resp->cap * 2;
+        if (new_cap < resp->len + data_len + 1) {
+            new_cap = resp->len + data_len + 1;
+        }
+        char *tmp = realloc(resp->buf, new_cap);
+        if (!tmp) {
+            return ESP_ERR_NO_MEM;
+        }
+        resp->buf = tmp;
+        resp->cap = new_cap;
+    }
+    memcpy(resp->buf + resp->len, data, data_len);
+    resp->len += data_len;
+    resp->buf[resp->len] = '\0';
+    return ESP_OK;
+}
+
+static void http_resp_decode_chunked(http_resp_t *resp)
+{
+    size_t in = 0, out = 0;
+    while (in < resp->len) {
+        char *line_end = strstr(resp->buf + in, "\r\n");
+        if (!line_end) return;
+        *line_end = '\0';
+        size_t chunk = strtoul(resp->buf + in, NULL, 16);
+        *line_end = '\r';
+        in = (line_end - resp->buf) + 2;
+        if (chunk == 0 || in + chunk > resp->len) {
+            break;
+        }
+        memmove(resp->buf + out, resp->buf + in, chunk);
+        out += chunk;
+        in += chunk + 2;
+    }
+    resp->len = out;
+    resp->buf[out] = '\0';
+}
+
+static esp_err_t feishu_http_via_proxy(
+    const char *host,
+    const char *path,
+    const char *method,
+    const char *headers,
+    const char *body,
+    http_resp_t *resp,
+    int *out_status
+)
+{
+    proxy_conn_t *conn = proxy_conn_open(host, 443, 15000);
+    if (!conn) {
+        return ESP_ERR_HTTP_CONNECT;
+    }
+
+    int body_len = body ? (int)strlen(body) : 0;
+    char request[2048];
+    int request_len = snprintf(
+        request,
+        sizeof(request),
+        "%s %s HTTP/1.1\r\n"
+        "Host: %s\r\n"
+        "%s"
+        "Content-Length: %d\r\n"
+        "Connection: close\r\n\r\n",
+        method,
+        path,
+        host,
+        headers ? headers : "",
+        body_len
+    );
+    if (request_len <= 0 || request_len >= (int)sizeof(request)) {
+        proxy_conn_close(conn);
+        return ESP_ERR_INVALID_SIZE;
+    }
+
+    if (proxy_conn_write(conn, request, request_len) < 0 ||
+        (body_len > 0 && proxy_conn_write(conn, body, body_len) < 0)) {
+        proxy_conn_close(conn);
+        return ESP_ERR_HTTP_WRITE_DATA;
+    }
+
+    char tmp[2048];
+    while (1) {
+        int n = proxy_conn_read(conn, tmp, sizeof(tmp), 30000);
+        if (n <= 0) {
+            break;
+        }
+        if (http_resp_append(resp, tmp, (size_t)n) != ESP_OK) {
+            proxy_conn_close(conn);
+            return ESP_ERR_NO_MEM;
+        }
+    }
+    proxy_conn_close(conn);
+
+    *out_status = 0;
+    if (resp->len > 5 && strncmp(resp->buf, "HTTP/", 5) == 0) {
+        const char *sp = strchr(resp->buf, ' ');
+        if (sp) {
+            *out_status = atoi(sp + 1);
+        }
+    }
+
+    bool chunked = strstr(resp->buf, "Transfer-Encoding: chunked") != NULL ||
+                   strstr(resp->buf, "transfer-encoding: chunked") != NULL;
+    char *body_start = strstr(resp->buf, "\r\n\r\n");
+    if (!body_start) {
+        return ESP_FAIL;
+    }
+    body_start += 4;
+    size_t body_size = resp->len - (size_t)(body_start - resp->buf);
+    memmove(resp->buf, body_start, body_size);
+    resp->len = body_size;
+    resp->buf[resp->len] = '\0';
+    if (chunked) {
+        http_resp_decode_chunked(resp);
     }
     return ESP_OK;
 }
@@ -320,25 +452,42 @@ static esp_err_t feishu_get_tenant_token(void)
     http_resp_t resp = { .buf = calloc(1, 2048), .len = 0, .cap = 2048 };
     if (!resp.buf) { free(json_str); return ESP_ERR_NO_MEM; }
 
-    esp_http_client_config_t config = {
-        .url = FEISHU_AUTH_URL,
-        .event_handler = http_event_handler,
-        .user_data = &resp,
-        .timeout_ms = 10000,
-        .buffer_size = 2048,
-        .buffer_size_tx = 2048,
-        .crt_bundle_attach = esp_crt_bundle_attach,
-    };
+    esp_err_t err;
+    if (http_proxy_is_enabled()) {
+        int status = 0;
+        err = feishu_http_via_proxy(
+            "open.feishu.cn",
+            "/open-apis/auth/v3/tenant_access_token/internal",
+            "POST",
+            "Content-Type: application/json\r\n",
+            json_str,
+            &resp,
+            &status
+        );
+        if (err == ESP_OK && status != 200) {
+            err = ESP_FAIL;
+        }
+    } else {
+        esp_http_client_config_t config = {
+            .url = FEISHU_AUTH_URL,
+            .event_handler = http_event_handler,
+            .user_data = &resp,
+            .timeout_ms = 10000,
+            .buffer_size = 2048,
+            .buffer_size_tx = 2048,
+            .crt_bundle_attach = esp_crt_bundle_attach,
+        };
 
-    esp_http_client_handle_t client = esp_http_client_init(&config);
-    if (!client) { free(json_str); free(resp.buf); return ESP_FAIL; }
+        esp_http_client_handle_t client = esp_http_client_init(&config);
+        if (!client) { free(json_str); free(resp.buf); return ESP_FAIL; }
 
-    esp_http_client_set_method(client, HTTP_METHOD_POST);
-    esp_http_client_set_header(client, "Content-Type", "application/json");
-    esp_http_client_set_post_field(client, json_str, strlen(json_str));
+        esp_http_client_set_method(client, HTTP_METHOD_POST);
+        esp_http_client_set_header(client, "Content-Type", "application/json");
+        esp_http_client_set_post_field(client, json_str, strlen(json_str));
 
-    esp_err_t err = esp_http_client_perform(client);
-    esp_http_client_cleanup(client);
+        err = esp_http_client_perform(client);
+        esp_http_client_cleanup(client);
+    }
     free(json_str);
 
     if (err != ESP_OK) {
@@ -353,7 +502,10 @@ static esp_err_t feishu_get_tenant_token(void)
 
     cJSON *code = cJSON_GetObjectItem(root, "code");
     if (!code || code->valueint != 0) {
-        ESP_LOGE(TAG, "Token request failed: code=%d", code ? code->valueint : -1);
+        cJSON *msg = cJSON_GetObjectItem(root, "msg");
+        ESP_LOGE(TAG, "Token request failed: code=%d, msg=%s",
+                 code ? code->valueint : -1,
+                 (msg && cJSON_IsString(msg)) ? msg->valuestring : "unknown");
         cJSON_Delete(root);
         return ESP_FAIL;
     }
@@ -380,33 +532,58 @@ static char *feishu_api_call(const char *url, const char *method, const char *po
     http_resp_t resp = { .buf = calloc(1, 4096), .len = 0, .cap = 4096 };
     if (!resp.buf) return NULL;
 
-    esp_http_client_config_t config = {
-        .url = url,
-        .event_handler = http_event_handler,
-        .user_data = &resp,
-        .timeout_ms = 15000,
-        .buffer_size = 2048,
-        .buffer_size_tx = 2048,
-        .crt_bundle_attach = esp_crt_bundle_attach,
-    };
-
-    esp_http_client_handle_t client = esp_http_client_init(&config);
-    if (!client) { free(resp.buf); return NULL; }
-
     char auth_header[600];
     snprintf(auth_header, sizeof(auth_header), "Bearer %s", s_tenant_token);
-    esp_http_client_set_header(client, "Authorization", auth_header);
-    esp_http_client_set_header(client, "Content-Type", "application/json; charset=utf-8");
-
-    if (strcmp(method, "POST") == 0) {
-        esp_http_client_set_method(client, HTTP_METHOD_POST);
-        if (post_data) {
-            esp_http_client_set_post_field(client, post_data, strlen(post_data));
+    esp_err_t err;
+    if (http_proxy_is_enabled()) {
+        const char *path = strstr(url, "https://open.feishu.cn");
+        if (!path) {
+            free(resp.buf);
+            return NULL;
         }
-    }
+        path += strlen("https://open.feishu.cn");
+        char headers[1024];
+        snprintf(
+            headers,
+            sizeof(headers),
+            "Authorization: %s\r\n"
+            "Content-Type: application/json; charset=utf-8\r\n",
+            auth_header
+        );
+        int status = 0;
+        err = feishu_http_via_proxy("open.feishu.cn", path, method, headers, post_data, &resp, &status);
+        if (err == ESP_OK && status / 100 != 2) {
+            ESP_LOGE(TAG, "API call failed: http=%d body=%.256s", status, resp.buf);
+            free(resp.buf);
+            return NULL;
+        }
+    } else {
+        esp_http_client_config_t config = {
+            .url = url,
+            .event_handler = http_event_handler,
+            .user_data = &resp,
+            .timeout_ms = 15000,
+            .buffer_size = 2048,
+            .buffer_size_tx = 2048,
+            .crt_bundle_attach = esp_crt_bundle_attach,
+        };
 
-    esp_err_t err = esp_http_client_perform(client);
-    esp_http_client_cleanup(client);
+        esp_http_client_handle_t client = esp_http_client_init(&config);
+        if (!client) { free(resp.buf); return NULL; }
+
+        esp_http_client_set_header(client, "Authorization", auth_header);
+        esp_http_client_set_header(client, "Content-Type", "application/json; charset=utf-8");
+
+        if (strcmp(method, "POST") == 0) {
+            esp_http_client_set_method(client, HTTP_METHOD_POST);
+            if (post_data) {
+                esp_http_client_set_post_field(client, post_data, strlen(post_data));
+            }
+        }
+
+        err = esp_http_client_perform(client);
+        esp_http_client_cleanup(client);
+    }
 
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "API call failed: %s", esp_err_to_name(err));
@@ -457,33 +634,48 @@ static esp_err_t feishu_pull_ws_config(void)
         return ESP_ERR_NO_MEM;
     }
 
-    esp_http_client_config_t config = {
-        .url = FEISHU_WS_CONFIG_URL,
-        .event_handler = http_event_handler,
-        .user_data = &resp,
-        .timeout_ms = 15000,
-        .buffer_size = 2048,
-        .buffer_size_tx = 1024,
-        .crt_bundle_attach = esp_crt_bundle_attach,
-    };
-    esp_http_client_handle_t client = esp_http_client_init(&config);
-    if (!client) {
-        free(json_str);
-        free(resp.buf);
-        return ESP_FAIL;
-    }
+    esp_err_t err;
+    int status = 0;
+    if (http_proxy_is_enabled()) {
+        err = feishu_http_via_proxy(
+            "open.feishu.cn",
+            "/callback/ws/endpoint",
+            "POST",
+            "Content-Type: application/json\r\nlocale: zh\r\n",
+            json_str,
+            &resp,
+            &status
+        );
+    } else {
+        esp_http_client_config_t config = {
+            .url = FEISHU_WS_CONFIG_URL,
+            .event_handler = http_event_handler,
+            .user_data = &resp,
+            .timeout_ms = 15000,
+            .buffer_size = 2048,
+            .buffer_size_tx = 1024,
+            .crt_bundle_attach = esp_crt_bundle_attach,
+        };
+        esp_http_client_handle_t client = esp_http_client_init(&config);
+        if (!client) {
+            free(json_str);
+            free(resp.buf);
+            return ESP_FAIL;
+        }
 
-    esp_http_client_set_method(client, HTTP_METHOD_POST);
-    esp_http_client_set_header(client, "Content-Type", "application/json");
-    esp_http_client_set_header(client, "locale", "zh");
-    esp_http_client_set_post_field(client, json_str, strlen(json_str));
-    esp_err_t err = esp_http_client_perform(client);
-    int status = esp_http_client_get_status_code(client);
-    esp_http_client_cleanup(client);
+        esp_http_client_set_method(client, HTTP_METHOD_POST);
+        esp_http_client_set_header(client, "Content-Type", "application/json");
+        esp_http_client_set_header(client, "locale", "zh");
+        esp_http_client_set_post_field(client, json_str, strlen(json_str));
+        err = esp_http_client_perform(client);
+        status = esp_http_client_get_status_code(client);
+        esp_http_client_cleanup(client);
+    }
     free(json_str);
 
     if (err != ESP_OK || status != 200) {
-        ESP_LOGE(TAG, "WS config request failed: err=%s http=%d", esp_err_to_name(err), status);
+        ESP_LOGE(TAG, "WS config request failed: err=%s http=%d body=%.256s",
+                 esp_err_to_name(err), status, resp.buf ? resp.buf : "");
         free(resp.buf);
         return ESP_FAIL;
     }
@@ -497,7 +689,10 @@ static esp_err_t feishu_pull_ws_config(void)
     cJSON *url = data ? cJSON_GetObjectItem(data, "URL") : NULL;
     cJSON *ccfg = data ? cJSON_GetObjectItem(data, "ClientConfig") : NULL;
     if (!code || code->valueint != 0 || !url || !cJSON_IsString(url)) {
-        ESP_LOGE(TAG, "Invalid WS config response");
+        cJSON *msg = cJSON_GetObjectItem(root, "msg");
+        ESP_LOGE(TAG, "Invalid WS config response: code=%d msg=%s",
+                 code ? code->valueint : -1,
+                 (msg && cJSON_IsString(msg)) ? msg->valuestring : "unknown");
         cJSON_Delete(root);
         return ESP_FAIL;
     }
@@ -518,6 +713,38 @@ static esp_err_t feishu_pull_ws_config(void)
     cJSON_Delete(root);
     ESP_LOGI(TAG, "WS config ready: service_id=%d ping=%dms", s_ws_service_id, s_ws_ping_interval_ms);
     return ESP_OK;
+}
+
+static esp_transport_handle_t feishu_create_ws_transport(void)
+{
+    esp_transport_handle_t parent = http_proxy_transport_init();
+    if (!parent) {
+        return NULL;
+    }
+
+    esp_transport_handle_t ws = esp_transport_ws_init(parent);
+    if (!ws) {
+        esp_transport_destroy(parent);
+        return NULL;
+    }
+    esp_transport_set_default_port(ws, 443);
+
+    const char *path = strstr(s_ws_url, "://");
+    path = path ? strchr(path + 3, '/') : strchr(s_ws_url, '/');
+    if (!path) {
+        path = "/";
+    }
+
+    const esp_transport_ws_config_t ws_cfg = {
+        .ws_path = path,
+        .propagate_control_frames = true,
+    };
+    if (esp_transport_ws_set_config(ws, &ws_cfg) != ESP_OK) {
+        esp_transport_destroy(ws);
+        esp_transport_destroy(parent);
+        return NULL;
+    }
+    return ws;
 }
 
 static void feishu_process_ws_event_json(const char *json, size_t len)
@@ -577,29 +804,54 @@ static void feishu_ws_event_handler(void *arg, esp_event_base_t base, int32_t ev
     esp_websocket_event_data_t *e = (esp_websocket_event_data_t *)event_data;
     static uint8_t *rx_buf = NULL;
     static size_t rx_cap = 0;
+    
     if (event_id == WEBSOCKET_EVENT_CONNECTED) {
         s_ws_connected = true;
-        ESP_LOGI(TAG, "Feishu WS connected");
+        s_ws_connect_count++;
+        s_ws_consecutive_ping_misses = 0;
+        ESP_LOGI(TAG, "Feishu WS connected (total connects: %u)", s_ws_connect_count);
     } else if (event_id == WEBSOCKET_EVENT_DISCONNECTED) {
         s_ws_connected = false;
-        ESP_LOGW(TAG, "Feishu WS disconnected");
+        s_ws_disconnect_count++;
+        ESP_LOGW(TAG, "Feishu WS disconnected (total disconnects: %u, error_code: %d)", 
+                 s_ws_disconnect_count, e->error_handle.error_type);
+        ESP_LOGW(TAG, "WS error details: type=%d, code=%d",
+                 e->error_handle.error_type,
+                 e->error_handle.esp_ws_handshake_status_code);
+    } else if (event_id == WEBSOCKET_EVENT_ERROR) {
+        s_ws_connected = false;
+        ESP_LOGE(TAG, "Feishu WS error event: type=%d, code=%d",
+                 e->error_handle.error_type,
+                 e->error_handle.esp_ws_handshake_status_code);
     } else if (event_id == WEBSOCKET_EVENT_DATA) {
-        if (e->op_code != WS_TRANSPORT_OPCODES_BINARY) return;
-        size_t need = e->payload_offset + e->data_len;
-        if (e->payload_offset == 0) {
-            if (rx_buf) free(rx_buf);
-            rx_cap = (e->payload_len > need) ? e->payload_len : need;
-            rx_buf = malloc(rx_cap);
-            if (!rx_buf) return;
-        } else if (!rx_buf || need > rx_cap) {
-            return;
-        }
-        memcpy(rx_buf + e->payload_offset, e->data_ptr, e->data_len);
-        if (need >= e->payload_len) {
-            feishu_handle_ws_frame(rx_buf, e->payload_len);
-            free(rx_buf);
-            rx_buf = NULL;
-            rx_cap = 0;
+        if (e->op_code == WS_TRANSPORT_OPCODES_BINARY) {
+            size_t need = e->payload_offset + e->data_len;
+            if (e->payload_offset == 0) {
+                if (rx_buf) free(rx_buf);
+                rx_cap = (e->payload_len > need) ? e->payload_len : need;
+                rx_buf = malloc(rx_cap);
+                if (!rx_buf) {
+                    ESP_LOGE(TAG, "Failed to allocate WS receive buffer (%u bytes)", rx_cap);
+                    return;
+                }
+            } else if (!rx_buf || need > rx_cap) {
+                ESP_LOGE(TAG, "WS receive buffer overflow or missing buffer");
+                return;
+            }
+            memcpy(rx_buf + e->payload_offset, e->data_ptr, e->data_len);
+            if (need >= e->payload_len) {
+                feishu_handle_ws_frame(rx_buf, e->payload_len);
+                free(rx_buf);
+                rx_buf = NULL;
+                rx_cap = 0;
+            }
+        } else if (e->op_code == WS_TRANSPORT_OPCODES_TEXT) {
+            ESP_LOGD(TAG, "Received WS text frame (%u bytes)", e->data_len);
+        } else if (e->op_code == WS_TRANSPORT_OPCODES_PONG) {
+            s_ws_pong_received_count++;
+            s_ws_last_pong_time = esp_timer_get_time() / 1000;
+            s_ws_consecutive_ping_misses = 0;
+            ESP_LOGD(TAG, "Received WS pong (total pongs: %u)", s_ws_pong_received_count);
         }
     }
 }
@@ -607,11 +859,24 @@ static void feishu_ws_event_handler(void *arg, esp_event_base_t base, int32_t ev
 static void feishu_ws_task(void *arg)
 {
     (void)arg;
+    int config_retry_delay_ms = 5000;
+    const int config_max_retry_delay_ms = 60000;
+    
     while (1) {
-        if (feishu_pull_ws_config() != ESP_OK) {
-            vTaskDelay(pdMS_TO_TICKS(5000));
+        esp_err_t config_err = feishu_pull_ws_config();
+        if (config_err != ESP_OK) {
+            ESP_LOGW(TAG, "Failed to pull WS config (err=%s), retrying in %dms", 
+                     esp_err_to_name(config_err), config_retry_delay_ms);
+            vTaskDelay(pdMS_TO_TICKS(config_retry_delay_ms));
+            // Exponential backoff
+            config_retry_delay_ms *= 2;
+            if (config_retry_delay_ms > config_max_retry_delay_ms) {
+                config_retry_delay_ms = config_max_retry_delay_ms;
+            }
             continue;
         }
+        // Reset retry delay on success
+        config_retry_delay_ms = 5000;
 
         esp_websocket_client_config_t ws_cfg = {
             .uri = s_ws_url,
@@ -623,8 +888,26 @@ static void feishu_ws_task(void *arg)
             .crt_bundle_attach = esp_crt_bundle_attach,
         };
 
+        if (http_proxy_is_enabled()) {
+            s_ws_transport = feishu_create_ws_transport();
+            if (!s_ws_transport) {
+                ESP_LOGW(TAG, "Failed to create proxied WS transport, retrying");
+                vTaskDelay(pdMS_TO_TICKS(5000));
+                continue;
+            }
+            ws_cfg.ext_transport = s_ws_transport;
+        }
+
         s_ws_client = esp_websocket_client_init(&ws_cfg);
         if (!s_ws_client) {
+            if (s_ws_transport) {
+                esp_transport_handle_t parent = esp_transport_get_payload_transport_handle(s_ws_transport);
+                esp_transport_destroy(s_ws_transport);
+                if (parent) {
+                    esp_transport_destroy(parent);
+                }
+                s_ws_transport = NULL;
+            }
             vTaskDelay(pdMS_TO_TICKS(5000));
             continue;
         }
@@ -644,8 +927,25 @@ static void feishu_ws_task(void *arg)
                     ping.header_count = 1;
                     strncpy(ping.headers[0].key, "type", sizeof(ping.headers[0].key) - 1);
                     strncpy(ping.headers[0].value, "ping", sizeof(ping.headers[0].value) - 1);
-                    ws_send_frame(&ping, NULL, 0, 1000);
+                    int send_ret = ws_send_frame(&ping, NULL, 0, 1000);
+                    if (send_ret >= 0) {
+                        s_ws_ping_sent_count++;
+                        ESP_LOGD(TAG, "Sent WS ping (total pings: %u)", s_ws_ping_sent_count);
+                    } else {
+                        ESP_LOGW(TAG, "Failed to send WS ping");
+                    }
                     last_ping = now;
+                    
+                    // Check for consecutive ping misses
+                    if (s_ws_last_pong_time > 0 && (now - s_ws_last_pong_time) > (s_ws_ping_interval_ms * WS_MAX_PING_MISSES)) {
+                        s_ws_consecutive_ping_misses++;
+                        ESP_LOGW(TAG, "Consecutive ping misses: %d (last pong %lld ms ago)", 
+                                 s_ws_consecutive_ping_misses, now - s_ws_last_pong_time);
+                        if (s_ws_consecutive_ping_misses >= WS_MAX_PING_MISSES) {
+                            ESP_LOGW(TAG, "Too many ping misses, forcing reconnection");
+                            break;
+                        }
+                    }
                 }
             }
             if (!esp_websocket_client_is_connected(s_ws_client) && !s_ws_connected) {
@@ -657,6 +957,14 @@ static void feishu_ws_task(void *arg)
         esp_websocket_client_stop(s_ws_client);
         esp_websocket_client_destroy(s_ws_client);
         s_ws_client = NULL;
+        if (s_ws_transport) {
+            esp_transport_handle_t parent = esp_transport_get_payload_transport_handle(s_ws_transport);
+            esp_transport_destroy(s_ws_transport);
+            if (parent) {
+                esp_transport_destroy(parent);
+            }
+            s_ws_transport = NULL;
+        }
         s_ws_connected = false;
         vTaskDelay(pdMS_TO_TICKS(3000));
     }

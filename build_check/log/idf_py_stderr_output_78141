@@ -1,0 +1,30 @@
+Command: /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/tools/idf_monitor.py -p /dev/cu.usbmodem1201 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /Users/c/Code/mimiclaw/build_check/mimiclaw.elf /Users/c/Code/mimiclaw/build_check/bootloader/bootloader.elf -m '/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python' '/Users/c/.espressif/esp-idf-v5.5.2/tools/idf.py' '-B' 'build_check' '-p' '/dev/cu.usbmodem1201'
+[0;33m--- esp-idf-monitor 1.9.0 on /dev/cu.usbmodem1201 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0m--- 0x4037a06a: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8948: [0;33mcall_start_cpu0[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m25[0m
+[0m--- 0x4202580a: [0;33mtask_wdt_timeout_handling[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/esp_system/task_wdt/task_wdt.c[0m[0m:[1;31m436[0m
+[0m--- 0x42025c24: [0;33mtask_wdt_isr[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/esp_system/task_wdt/task_wdt.c[0m[0m:[1;31m509[0m
+[0m--- 0x40377355: [0;33m_xt_lowint1[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x400559dd: [0;33m_xtos_set_intlevel[0m[0m in [0;32mROM[0m
+[0m--- 0x4037f2fa: [0;33mvPortClearInterruptMaskFromISR[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h[0m[0m:[1;31m560[0m
+[0m--- (inlined by) [0;33mvPortExitCritical[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m514[0m
+[0m--- 0x4037edc4: [0;33mxQueueSemaphoreTake[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/queue.c[0m[0m:[1;31m1777[0m
+[0m--- 0x4037ee66: [0;33mxQueueTakeMutexRecursive[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/queue.c[0m[0m:[1;31m835[0m
+[0m--- 0x42022773: [0;33mesp_websocket_client_task[0m[0m at [0;32m/Users/c/Code/mimiclaw/managed_components/espressif__esp_websocket_client/esp_websocket_client.c[0m[0m:[1;31m1146[0m
+[0m--- 0x4037ef7d: [0;33mvPortTaskWrapper[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[0m--- 0x4202580a: [0;33mtask_wdt_timeout_handling[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/esp_system/task_wdt/task_wdt.c[0m[0m:[1;31m436[0m
+[0m--- 0x42025c24: [0;33mtask_wdt_isr[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/esp_system/task_wdt/task_wdt.c[0m[0m:[1;31m509[0m
+[0m--- 0x40377355: [0;33m_xt_lowint1[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x400559dd: [0;33m_xtos_set_intlevel[0m[0m in [0;32mROM[0m
+[0m--- 0x4037f2fa: [0;33mvPortClearInterruptMaskFromISR[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h[0m[0m:[1;31m560[0m
+[0m--- (inlined by) [0;33mvPortExitCritical[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m514[0m
+[0m--- 0x4037edc4: [0;33mxQueueSemaphoreTake[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/queue.c[0m[0m:[1;31m1777[0m
+[0m--- 0x4037ee66: [0;33mxQueueTakeMutexRecursive[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/queue.c[0m[0m:[1;31m835[0m
+[0m--- 0x42022773: [0;33mesp_websocket_client_task[0m[0m at [0;32m/Users/c/Code/mimiclaw/managed_components/espressif__esp_websocket_client/esp_websocket_client.c[0m[0m:[1;31m1146[0m
+[0m--- 0x4037ef7d: [0;33mvPortTaskWrapper[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[1;31mxtensa-esp32s3-elf-addr2line -fiaC -e /Users/c/Code/mimiclaw/build_check/mimiclaw.elf 0x4202580a 0x42025c24 0x40377355 0x4037f2fa 0x4037e9a3 0x4037ea96 0x42022a94 0x4037ef7d: Command '['xtensa-esp32s3-elf-addr2line', '-fiaC', '-e', '/Users/c/Code/mimiclaw/build_check/mimiclaw.elf', '0x4202580a', '0x42025c24', '0x40377355', '0x4037f2fa', '0x4037e9a3', '0x4037ea96', '0x42022a94', '0x4037ef7d']' returned non-zero exit status 1.[0m
+[1;31mELF file is missing or has changed, the build folder was probably modified.[0m
+[0m--- 0x400559dd: [0;33m_xtos_set_intlevel[0m[0m in [0;32mROM[0m
+[0m

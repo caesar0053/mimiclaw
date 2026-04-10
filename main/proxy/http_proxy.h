@@ -3,6 +3,9 @@
 #include "esp_err.h"
 #include <stddef.h>
 #include <stdbool.h>
+#include <stdint.h>
+
+#include "esp_transport.h"
 
 /**
  * Initialize proxy module.
@@ -13,6 +16,11 @@ esp_err_t http_proxy_init(void);
  * Returns true if a proxy host:port is configured.
  */
 bool http_proxy_is_enabled(void);
+
+/**
+ * Read current proxy configuration. Returns false if no proxy is configured.
+ */
+bool http_proxy_get_config(const char **host, uint16_t *port, const char **type);
 
 /**
  * Save proxy host, port, and type to NVS.
@@ -46,3 +54,9 @@ int proxy_conn_read(proxy_conn_t *conn, char *buf, int len, int timeout_ms);
 
 /** Close and free the connection. */
 void proxy_conn_close(proxy_conn_t *conn);
+
+/**
+ * Create a transport handle that tunnels TLS over the configured HTTP proxy.
+ * Only available when proxy_type is "http".
+ */
+esp_transport_handle_t http_proxy_transport_init(void);

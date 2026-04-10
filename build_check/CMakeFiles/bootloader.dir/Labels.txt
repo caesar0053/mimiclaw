@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/Users/c/Code/mimiclaw/build_check/CMakeFiles/bootloader
+/Users/c/Code/mimiclaw/build_check/CMakeFiles/bootloader.rule
+/Users/c/Code/mimiclaw/build_check/CMakeFiles/bootloader-complete.rule
+/Users/c/Code/mimiclaw/build_check/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/Users/c/Code/mimiclaw/build_check/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/Users/c/Code/mimiclaw/build_check/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/Users/c/Code/mimiclaw/build_check/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/Users/c/Code/mimiclaw/build_check/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/Users/c/Code/mimiclaw/build_check/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/Users/c/Code/mimiclaw/build_check/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

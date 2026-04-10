@@ -12,6 +12,7 @@
 #include "nvs.h"
 #include "esp_tls.h"
 #include "esp_crt_bundle.h"
+#include "esp_transport.h"
 
 static const char *TAG = "proxy";
 
@@ -102,6 +103,23 @@ esp_err_t http_proxy_clear(void)
 bool http_proxy_is_enabled(void)
 {
     return s_proxy_host[0] != '\0' && s_proxy_port != 0;
+}
+
+bool http_proxy_get_config(const char **host, uint16_t *port, const char **type)
+{
+    if (!http_proxy_is_enabled()) {
+        return false;
+    }
+    if (host) {
+        *host = s_proxy_host;
+    }
+    if (port) {
+        *port = s_proxy_port;
+    }
+    if (type) {
+        *type = s_proxy_type;
+    }
+    return true;
 }
 
 /* ── Proxied TLS connection ───────────────────────────────────── */
@@ -347,4 +365,145 @@ void proxy_conn_close(proxy_conn_t *conn)
         esp_tls_conn_destroy(conn->tls);
     }
     free(conn);
+}
+
+typedef struct {
+    proxy_conn_t *conn;
+} proxy_transport_ctx_t;
+
+static int proxy_transport_connect(esp_transport_handle_t t, const char *host, int port, int timeout_ms)
+{
+    proxy_transport_ctx_t *ctx = esp_transport_get_context_data(t);
+    if (!ctx) {
+        return -1;
+    }
+
+    if (ctx->conn) {
+        proxy_conn_close(ctx->conn);
+        ctx->conn = NULL;
+    }
+
+    ctx->conn = proxy_conn_open(host, port, timeout_ms);
+    if (!ctx->conn) {
+        errno = ETIMEDOUT;
+        return -1;
+    }
+    return 0;
+}
+
+static int proxy_transport_close(esp_transport_handle_t t)
+{
+    proxy_transport_ctx_t *ctx = esp_transport_get_context_data(t);
+    if (!ctx || !ctx->conn) {
+        return 0;
+    }
+    proxy_conn_close(ctx->conn);
+    ctx->conn = NULL;
+    return 0;
+}
+
+static int proxy_transport_write(esp_transport_handle_t t, const char *buffer, int len, int timeout_ms)
+{
+    (void)timeout_ms;
+    proxy_transport_ctx_t *ctx = esp_transport_get_context_data(t);
+    if (!ctx || !ctx->conn) {
+        errno = ENOTCONN;
+        return -1;
+    }
+    return proxy_conn_write(ctx->conn, buffer, len);
+}
+
+static int proxy_transport_read(esp_transport_handle_t t, char *buffer, int len, int timeout_ms)
+{
+    proxy_transport_ctx_t *ctx = esp_transport_get_context_data(t);
+    if (!ctx || !ctx->conn) {
+        errno = ENOTCONN;
+        return -1;
+    }
+    return proxy_conn_read(ctx->conn, buffer, len, timeout_ms);
+}
+
+static int proxy_transport_poll_read(esp_transport_handle_t t, int timeout_ms)
+{
+    proxy_transport_ctx_t *ctx = esp_transport_get_context_data(t);
+    if (!ctx || !ctx->conn) {
+        errno = ENOTCONN;
+        return -1;
+    }
+
+    fd_set read_fds;
+    FD_ZERO(&read_fds);
+    FD_SET(ctx->conn->sock, &read_fds);
+    struct timeval tv = {
+        .tv_sec = timeout_ms / 1000,
+        .tv_usec = (timeout_ms % 1000) * 1000,
+    };
+    int ret = select(ctx->conn->sock + 1, &read_fds, NULL, NULL, timeout_ms < 0 ? NULL : &tv);
+    if (ret < 0) return -1;
+    return ret;
+}
+
+static int proxy_transport_poll_write(esp_transport_handle_t t, int timeout_ms)
+{
+    proxy_transport_ctx_t *ctx = esp_transport_get_context_data(t);
+    if (!ctx || !ctx->conn) {
+        errno = ENOTCONN;
+        return -1;
+    }
+
+    fd_set write_fds;
+    FD_ZERO(&write_fds);
+    FD_SET(ctx->conn->sock, &write_fds);
+    struct timeval tv = {
+        .tv_sec = timeout_ms / 1000,
+        .tv_usec = (timeout_ms % 1000) * 1000,
+    };
+    int ret = select(ctx->conn->sock + 1, NULL, &write_fds, NULL, timeout_ms < 0 ? NULL : &tv);
+    if (ret < 0) return -1;
+    return ret;
+}
+
+static esp_err_t proxy_transport_destroy(esp_transport_handle_t t)
+{
+    proxy_transport_ctx_t *ctx = esp_transport_get_context_data(t);
+    if (!ctx) {
+        return ESP_OK;
+    }
+    if (ctx->conn) {
+        proxy_conn_close(ctx->conn);
+    }
+    free(ctx);
+    return ESP_OK;
+}
+
+esp_transport_handle_t http_proxy_transport_init(void)
+{
+    if (!http_proxy_is_enabled()) {
+        return NULL;
+    }
+
+    esp_transport_handle_t transport = esp_transport_init();
+    if (!transport) {
+        return NULL;
+    }
+
+    proxy_transport_ctx_t *ctx = calloc(1, sizeof(*ctx));
+    if (!ctx) {
+        esp_transport_destroy(transport);
+        return NULL;
+    }
+
+    esp_transport_set_context_data(transport, ctx);
+    esp_transport_set_func(
+        transport,
+        proxy_transport_connect,
+        proxy_transport_read,
+        proxy_transport_write,
+        proxy_transport_close,
+        proxy_transport_poll_read,
+        proxy_transport_poll_write,
+        proxy_transport_destroy
+    );
+    esp_transport_set_default_port(transport, 443);
+    return transport;
 }

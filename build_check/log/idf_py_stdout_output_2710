@@ -1,0 +1,100 @@
+Command: ninja flash
+[1/6] cd /Users/c/Code/mimiclaw/build_check/esp-idf/esptool_py && /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/c/Code/mimiclaw/build_check/partition_table/partition-table.bin /Users/c/Code/mimiclaw/build_check/mimiclaw.bin
+mimiclaw.bin binary size 0x121f00 bytes. Smallest app partition is 0x200000 bytes. 0xde100 bytes (43%) free.
+[2/6] Performing build step for 'bootloader'
+[1/1] cd /Users/c/Code/mimiclaw/build_check/bootloader/esp-idf/esptool_py && /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /Users/c/Code/mimiclaw/build_check/bootloader/bootloader.bin
+Bootloader binary size 0x57e0 bytes. 0x2820 bytes (31%) free.
+[3/6] No install step for 'bootloader'
+[4/6] Completed 'bootloader'
+[5/6] cd /Users/c/Code/mimiclaw/build_check && /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/components/spiffs/spiffsgen.py 0xbd0000 /Users/c/Code/mimiclaw/spiffs_data /Users/c/Code/mimiclaw/build_check/spiffs.bin --page-size=256 --obj-name-len=64 --meta-len=4 --use-magic --use-magic-len
+[5/6] cd /Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py && /opt/homebrew/bin/cmake -D IDF_PATH=/Users/c/.espressif/esp-idf-v5.5.2 -D "SERIAL_TOOL=/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python;;/Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py/esptool/esptool.py;--chip;esp32s3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/Users/c/Code/mimiclaw/build_check -P /Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32s3 -p /dev/cu.usbmodem1201 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x20000 mimiclaw.bin 0x8000 partition_table/partition-table.bin 0xf000 ota_data_initial.bin 0x420000 spiffs.bin
+esptool.py v4.12.dev1
+Serial port /dev/cu.usbmodem1201
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: a0:85:e3:f0:7f:24
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00020000 to 0x00141fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000f000 to 0x00010fff...
+Flash will be erased from 0x00420000 to 0x00feffff...
+SHA digest in image updated
+Compressed 22496 bytes to 14285...
+Writing at 0x00000000... (100 %)
+Wrote 22496 bytes (14285 compressed) at 0x00000000 in 0.5 seconds (effective 387.5 kbit/s)...
+Hash of data verified.
+Compressed 1187584 bytes to 746639...
+Writing at 0x00020000... (2 %)
+Writing at 0x0002c5e8... (4 %)
+Writing at 0x0003970f... (6 %)
+Writing at 0x00042634... (8 %)
+Writing at 0x00047273... (10 %)
+Writing at 0x0004c2e2... (13 %)
+Writing at 0x000519d2... (15 %)
+Writing at 0x00059e85... (17 %)
+Writing at 0x00063694... (19 %)
+Writing at 0x000697b4... (21 %)
+Writing at 0x0006f7ad... (23 %)
+Writing at 0x0007569d... (26 %)
+Writing at 0x0007b47c... (28 %)
+Writing at 0x00081238... (30 %)
+Writing at 0x000875c5... (32 %)
+Writing at 0x0008d3ad... (34 %)
+Writing at 0x00092e9c... (36 %)
+Writing at 0x00098bb2... (39 %)
+Writing at 0x0009e9ee... (41 %)
+Writing at 0x000a477c... (43 %)
+Writing at 0x000aad07... (45 %)
+Writing at 0x000b0c51... (47 %)
+Writing at 0x000b67d4... (50 %)
+Writing at 0x000bc50b... (52 %)
+Writing at 0x000c2630... (54 %)
+Writing at 0x000c855e... (56 %)
+Writing at 0x000cd948... (58 %)
+Writing at 0x000d29f7... (60 %)
+Writing at 0x000d8222... (63 %)
+Writing at 0x000dd978... (65 %)
+Writing at 0x000e2e3f... (67 %)
+Writing at 0x000e81da... (69 %)
+Writing at 0x000ed833... (71 %)
+Writing at 0x000f3693... (73 %)
+Writing at 0x000f91cc... (76 %)
+Writing at 0x000feee6... (78 %)
+Writing at 0x00104790... (80 %)
+Writing at 0x0010a916... (82 %)
+Writing at 0x0011014c... (84 %)
+Writing at 0x00117d4c... (86 %)
+Writing at 0x0011ede9... (89 %)
+Writing at 0x00124b67... (91 %)
+Writing at 0x0012ca01... (93 %)
+Writing at 0x00132bd9... (95 %)
+Writing at 0x001393e8... (97 %)
+Writing at 0x0013e480... (100 %)
+Wrote 1187584 bytes (746639 compressed) at 0x00020000 in 12.3 seconds (effective 774.9 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 160...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (160 compressed) at 0x00008000 in 0.1 seconds (effective 452.3 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 31...
+Writing at 0x0000f000... (100 %)
+Wrote 8192 bytes (31 compressed) at 0x0000f000 in 0.1 seconds (effective 977.3 kbit/s)...
+Hash of data verified.
+Compressed 12386304 bytes to 25470...
+Writing at 0x00420000... (50 %)
+Writing at 0x00b270fd... (100 %)
+Wrote 12386304 bytes (25470 compressed) at 0x00420000 in 78.0 seconds (effective 1269.8 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

@@ -1,0 +1,1889 @@
+Command: /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/tools/idf_monitor.py -p /dev/cu.usbmodem1201 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /Users/c/Code/mimiclaw/build_check/mimiclaw.elf /Users/c/Code/mimiclaw/build_check/bootloader/bootloader.elf -m '/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python' '/Users/c/.espressif/esp-idf-v5.5.2/tools/idf.py' '-B' 'build_check' '-p' '/dev/cu.usbmodem1201'
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037a06a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (25) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (26) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (26) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (27) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (28) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (28) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (29) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (29) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e818h (256024) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e840 vaddr=3fc9d200 size=017d8h (  6104) load[0m
+[0;32mI (70) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c5394h (807828) map[0m
+[0;32mI (190) esp_image: segment 3: paddr=001253bc vaddr=3fc9e9d8 size=03934h ( 14644) load[0m
+[0;32mI (193) esp_image: segment 4: paddr=00128cf8 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (213) esp_image: segment 5: paddr=00141ebc vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (223) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (223) boot: Disabling RNG early entropy source...[0m
+[0;32mI (224) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (224) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (225) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (225) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (225) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (225) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (225) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (226) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (226) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (226) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (226) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (226) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (227) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (228) esp_psram: Speed: 80MHz[0m
+[0;32mI (228) cpu_start: Multicore app[0m
+[0;32mI (237) cpu_start: Pro cpu start user code[0m
+[0;32mI (237) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (237) app_init: Application information:[0m
+[0;32mI (237) app_init: Project name:     mimiclaw[0m
+[0;32mI (237) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (237) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (237) app_init: ELF file SHA256:  7055b0058...[0m
+[0;32mI (237) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (238) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (238) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (238) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (238) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (238) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (239) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (239) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (239) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (240) spi_flash: flash io: qio[0m
+[0;32mI (240) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (241) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (241) main_task: Started on CPU0[0m
+[0;32mI (251) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (251) main_task: Calling app_main()[0m
+[0;32mI (251) mimi: ========================================[0m
+[0;32mI (251) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (251) mimi: ========================================[0m
+[0;32mI (251) mimi: Internal free: 302015 bytes[0m
+[0;32mI (251) mimi: PSRAM free:    8386192 bytes[0m
+[0;32mI (881) mimi: SPIFFS: total=11378081, used=7028[0m
+[0;32mI (881) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (881) memory: Memory store initialized at /spiffs[0m
+[0;32mI (881) skills: Initializing skills system[0m
+[0;32mI (1221) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1221) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1221) pp: pp rom version: e7ae62f[0m
+[0;32mI (1221) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1231) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1241) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1241) wifi:wifi certification version: v7.0[0m
+[0;32mI (1241) wifi:config NVS flash: enabled[0m
+[0;32mI (1241) wifi:config nano formatting: disabled[0m
+[0;32mI (1241) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1241) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1241) wifi:Init management short buffer num: 32[0m
+[0;32mI (1241) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1241) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1241) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1241) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1241) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1241) wifi_init: rx ba win: 3[0m
+[0;32mI (1241) wifi_init: accept mbox: 6[0m
+[0;32mI (1241) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1241) wifi_init: udp mbox: 6[0m
+[0;32mI (1241) wifi_init: tcp mbox: 6[0m
+[0;32mI (1241) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1241) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1241) wifi_init: tcp mss: 1440[0m
+[0;32mI (1241) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1241) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1241) wifi: WiFi manager initialized[0m
+[0;32mI (1241) llm: LLM proxy initialized (provider: openrouter, model: openai/gpt-oss-120b:free)[0m
+[0;33mW (1241) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1241) tools: Registered tool: web_search[0m
+[0;32mI (1241) tools: Registered tool: get_current_time[0m
+[0;32mI (1241) tools: Registered tool: read_file[0m
+[0;32mI (1241) tools: Registered tool: write_file[0m
+[0;32mI (1241) tools: Registered tool: edit_file[0m
+[0;32mI (1241) tools: Registered tool: list_dir[0m
+[0;32mI (1241) tools: Registered tool: cron_add[0m
+[0;32mI (1241) tools: Registered tool: cron_list[0m
+[0;32mI (1241) tools: Registered tool: cron_remove[0m
+[0;32mI (1241) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1241) tools: Registered tool: gpio_write[0m
+[0;32mI (1241) tools: Registered tool: gpio_read[0m
+[0;32mI (1241) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1251) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1251) tools: Tool registry initialized[0m
+[0;32mI (1651) cron: No cron file found, starting fresh[0m
+[0;32mI (1651) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1651) agent: Agent loop initialized[0m
+[0;32mI (1651) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2641) cli: Serial CLI started
+[0;32mI (2641) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2641) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2641) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2681) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (2771) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2781) wifi:enable tsf[0m
+[0;32mI (2781) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2781) wifi: Scanning nearby APs...[0m
+[0;32mI (5481) wifi: Found 13 APs:[0m
+[0;32mI (5481) wifi:   [1] SSID=mi2023 RSSI=-42 CH=6 Auth=3[0m
+[0;32mI (5481) wifi:   [2] SSID=CU_PZu7 RSSI=-54 CH=3 Auth=4[0m
+[0;32mI (5481) wifi:   [3] SSID=CU_Ug6m RSSI=-66 CH=8 Auth=3[0m
+[0;32mI (5481) wifi:   [4] SSID=TP-LINK_9BBD98 RSSI=-68 CH=11 Auth=4[0m
+[0;32mI (5481) wifi:   [5] SSID=501 RSSI=-70 CH=11 Auth=3[0m
+[0;32mI (5481) wifi:   [6] SSID= RSSI=-71 CH=11 Auth=3[0m
+[0;32mI (5481) wifi:   [7] SSID=Feng RSSI=-79 CH=10 Auth=4[0m
+[0;32mI (5481) wifi:   [8] SSID=AWA184 RSSI=-83 CH=13 Auth=4[0m
+[0;32mI (5481) wifi:   [9] SSID=CU_SFbc RSSI=-86 CH=3 Auth=3[0m
+[0;32mI (5481) wifi:   [10] SSID= RSSI=-86 CH=6 Auth=3[0m
+[0;32mI (5481) wifi:   [11] SSID=666 RSSI=-86 CH=6 Auth=3[0m
+[0;32mI (5481) wifi:   [12] SSID=CCCCCCCCCCCCC RSSI=-89 CH=1 Auth=3[0m
+[0;32mI (5481) wifi:   [13] SSID=CMCC-ECen RSSI=-89 CH=1 Auth=4[0m
+[0;32mI (5491) mimi: Waiting for WiFi connection...[0m
+[0;32mI (5571) wifi:new:<6,1>, old:<1,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (5571) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (5571) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (5581) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (5591) wifi:state: run -> init (0x2a0)[0m
+[0;32mI (5601) wifi:new:<6,0>, old:<6,1>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (5601) wifi: Disconnected (reason=2:AUTH_EXPIRE)[0m
+[0;33mW (5601) wifi: Disconnected, retry 1/10 in 1000ms[0m
+[0;33mW (9001) wifi: Disconnected (reason=205:CONNECTION_FAIL)[0m
+[0;33mW (9001) wifi: Disconnected, retry 2/10 in 2000ms[0m
+[0;32mI (11001) wifi:new:<6,1>, old:<6,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (11001) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (11011) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (11011) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (11041) wifi:connected with mi2023, aid = 2, channel 6, 40U, bssid = c2:af:81:ca:4d:a1[0m
+[0;32mI (11041) wifi:security: WPA2-PSK, phy: bgn, rssi: -43[0m
+[0;32mI (11041) wifi:pm start, type: 1[0m
+
+[0;32mI (11041) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (11051) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (11101) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (12131) esp_netif_handlers: sta ip: 192.168.3.80, mask: 255.255.255.0, gw: 192.168.3.1[0m
+[0;32mI (12131) wifi: Connected! IP: 192.168.3.80[0m
+[0;32mI (12131) mimi: WiFi connected: 192.168.3.80[0m
+[0;32mI (12131) tool_time: Fetching current time...[0m
+[0;32mI (12131) wifi:<ba-add>idx:0 (ifx:0, c2:af:81:ca:4d:a1), tid:0, ssn:2, winSize:64[0m
+[1;31mE (22151) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (22151) esp-tls: Failed to open new connection[0m
+[1;31mE (22151) transport_base: Failed to open a new connection[0m
+[1;31mE (22151) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (22151) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (22151) mimi: Time sync attempt 1/5 failed, retrying...[0m
+[0;32mI (24151) tool_time: Fetching current time...[0m
+set_model qwen/qwen3-coder:free
+[0;32mI (28611) llm: Model set to: qwen/qwen3-coder:free[0m
+Model set.
+mimi>  E (34171) esp-tls: [sock=54] select() timeout
+[1;31mE (34171) esp-tls: Failed to open new connection[0m
+[1;31mE (34171) transport_base: Failed to open a new connection[0m
+[1;31mE (34171) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (34171) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (34171) mimi: Time sync attempt 2/5 failed, retrying...[0m
+[0;32mI (36171) tool_time: Fetching current time...[0m
+[1;31mE (46181) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (46181) esp-tls: Failed to open new connection[0m
+[1;31mE (46181) transport_base: Failed to open a new connection[0m
+[1;31mE (46181) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (46181) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (46181) mimi: Time sync attempt 3/5 failed, retrying...[0m
+[0;32mI (48181) tool_time: Fetching current time...[0m
+[1;31mE (58191) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (58191) esp-tls: Failed to open new connection[0m
+[1;31mE (58191) transport_base: Failed to open a new connection[0m
+[1;31mE (58191) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (58191) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (58191) mimi: Time sync attempt 4/5 failed, retrying...[0m
+[0;32mI (60191) tool_time: Fetching current time...[0m
+[1;31mE (70201) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (70201) esp-tls: Failed to open new connection[0m
+[1;31mE (70201) transport_base: Failed to open a new connection[0m
+[1;31mE (70201) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (70201) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (70201) mimi: Time sync attempt 5/5 failed, retrying...[0m
+[0;33mW (72201) mimi: Time sync still invalid; LLM TLS may fail until clock is corrected[0m
+[0;32mI (72201) onboard: ========================================[0m
+[0;32mI (72201) onboard:   Starting WiFi Configuration Portal[0m
+[0;32mI (72201) onboard: ========================================[0m
+[0;32mI (72201) wifi:mode : sta (a0:85:e3:f0:7f:24) + softAP (a0:85:e3:f0:7f:25)[0m
+[0;32mI (72201) wifi:Total power save buffer number: 16[0m
+[0;32mI (72201) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72201) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72211) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72211) wifi:Total power save buffer number: 16[0m
+[0;32mI (72211) onboard: Soft AP started: MimiClaw-7F25 (open)[0m
+[0;32mI (72211) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72221) onboard: HTTP server started on port 80[0m
+[0;32mI (72221) onboard: Connect to MimiClaw-XXXX WiFi, then open http://192.168.4.1[0m
+[0;32mI (72221) onboard: Local admin portal stays available while STA is connected[0m
+[0;32mI (72221) mimi: Outbound dispatch started[0m
+[0;32mI (72221) agent: agent_loop task created with stack=24576 bytes[0m
+[0;32mI (72221) agent: Agent loop started on core 1[0m
+[0;32mI (72221) feishu: Feishu WebSocket mode enabled[0m
+[0;32mI (72221) cron: Cron service started (0 jobs, check every 60s)[0m
+[0;32mI (72221) heartbeat: Heartbeat started (every 30 min)[0m
+[0;32mI (72231) ws: WebSocket server started on port 18789[0m
+[0;32mI (72231) mimi: All services started![0m
+[0;32mI (72231) mimi: MimiClaw ready. Type 'help' for CLI commands.[0m
+[0;32mI (72231) main_task: Returned from app_main()[0m
+[0;32mI (72261) wifi:<ba-add>idx:1 (ifx:0, c2:af:81:ca:4d:a1), tid:5, ssn:0, winSize:64[0m
+[0;32mI (72921) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (72921) websocket_client: Started[0m
+[0;32mI (73571) feishu: Feishu WS connected (total connects: 1)[0m
+[0;32mI (78181) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (78181) websocket_client: Started[0m
+[0;32mI (78631) feishu: Feishu WS connected (total connects: 2)[0m
+[0;32mI (143971) ws: Client connected: ws_61 (fd=61)[0m
+[0;32mI (143981) ws: WS message from smoke_fallback_qwen: 只回复 OK...[0m
+[0;32mI (143981) agent: Processing message from websocket:smoke_fallback_qwen[0m
+[0;32mI (147261) skills: Skills summary: 296 bytes[0m
+[0;32mI (147261) context: System prompt built: 3678 bytes[0m
+[0;32mI (147261) agent: LLM turn context: channel=websocket chat_id=smoke_fallback_qwen[0m
+[0;32mI (147801) mimi: Dispatching response to websocket:smoke_fallback_qwen[0m
+[0;32mI (147821) llm: Calling LLM API with tools (provider: openrouter, model: qwen/qwen3-coder:free, body: 8442 bytes)[0m
+[0;32mI (147821) llm: LLM tools request (8442 bytes): {"model":"qwen/qwen3-coder:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ru ...[0m
+[0;33mW (157241) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (167881) httpd_txrx: httpd_sock_err: error in recv : 128[0m
+[0;33mW (167881) httpd_txrx: httpd_sock_err: error in recv : 128[0m
+[0;33mW (167881) httpd_ws: httpd_ws_recv_frame: WS frame is not properly masked.[0m
+[0;33mW (289111) esp-tls: Failed to open new connection in specified timeout[0m
+[1;31mE (289111) transport_base: Failed to open a new connection[0m
+[1;31mE (289111) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (289111) llm: LLM call retry 2/2 after err=ESP_ERR_HTTP_CONNECT status=0 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (304901) llm: LLM tools raw response (343 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or ...[0m
+[1;31mE (304911) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Venice","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (304911) llm: OpenRouter fallback: model qwen/qwen3-coder:free unavailable, trying openai/gpt-oss-20b:free[0m
+[0;32mI (304921) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-20b:free, body: 8444 bytes)[0m
+[0;32mI (304921) llm: LLM tools request (8444 bytes): {"model":"openai/gpt-oss-20b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant  ...[0m
+[0;33mW (315141) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;32mI (321081) llm: LLM tools raw response (933 bytes):                       {"id":"gen-1775796127-sDQre9vkWKcFac6psVjA","object":"chat.completion","created":1775796127,"model":"openai/gpt-oss-20b:free","provider":" ...[0m
+[0;32mI (321091) llm: Response: 2 bytes text, 0 tool calls, stop=end_turn[0m
+[0;33mW (321091) llm: OpenRouter fallback succeeded with model: openai/gpt-oss-20b:free[0m
+[0;32mI (322211) agent: Session saved for chat smoke_fallback_qwen[0m
+[0;32mI (322211) agent: Queue final response to websocket:smoke_fallback_qwen (2 bytes)[0m
+[0;32mI (322211) agent: Free PSRAM: 8292600 bytes[0m
+[0;32mI (322211) mimi: Dispatching response to websocket:smoke_fallback_qwen[0m
+[0;33mW (322211) ws: Failed to send to smoke_fallback_qwen: ESP_ERR_INVALID_ARG[0m
+[0;32mI (322211) ws: Client disconnected: smoke_fallback_qwen[0m
+[0;33mW (322211) mimi: WS send failed for smoke_fallback_qwen: ESP_ERR_INVALID_ARG[0m
+config_show
+=== Current Configuration ===
+  WiFi SSID     : mi2023  [NVS]
+  WiFi Pass     : qwer****  [NVS]
+  TG Token      : (empty)  [not set]
+  Feishu AppID  : cli_****  [NVS]
+  Feishu Secret : yJFg****  [NVS]
+  API Key       : sk-o****  [NVS]
+  Model         : qwen/qwen3-coder:free  [NVS]
+  Provider      : openrouter  [NVS]
+  Proxy Host    : (empty)  [not set]
+  Proxy Port    : (empty)  [not set]
+  Search Key    : (empty)  [not set]
+  Tavily Key    : (empty)  [not set]
+=============================
+mimi>  set_model openai/gpt-oss-120b:free
+[0;32mI (453811) llm: Model set to: openai/gpt-oss-120b:free[0m
+Model set.
+mimi>  config_show
+=== Current Configuration ===
+  WiFi SSID     : mi2023  [NVS]
+  WiFi Pass     : qwer****  [NVS]
+  TG Token      : (empty)  [not set]
+  Feishu AppID  : cli_****  [NVS]
+  Feishu Secret : yJFg****  [NVS]
+  API Key       : sk-o****  [NVS]
+  Model         : openai/gpt-oss-120b:free  [NVS]
+  Provider      : openrouter  [NVS]
+  Proxy Host    : (empty)  [not set]
+  Proxy Port    : (empty)  [not set]
+  Search Key    : (empty)  [not set]
+  Tavily Key    : (empty)  [not set]
+=============================
+mimi>  I (615081) ws: Client connected: ws_61 (fd=61)
+[0;32mI (615091) ws: WS message from smoke_fallback_long: 只回复 OK...[0m
+[0;32mI (615091) agent: Processing message from websocket:smoke_fallback_long[0m
+[0;32mI (617851) skills: Skills summary: 296 bytes[0m
+[0;32mI (617851) context: System prompt built: 3678 bytes[0m
+[0;32mI (617851) agent: LLM turn context: channel=websocket chat_id=smoke_fallback_long[0m
+[0;32mI (618401) mimi: Dispatching response to websocket:smoke_fallback_long[0m
+[0;32mI (618421) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-120b:free, body: 8445 bytes)[0m
+[0;32mI (618421) llm: LLM tools request (8445 bytes): {"model":"openai/gpt-oss-120b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ...[0m
+set_model qwen/qwen3-coder:free
+[0;32mI (622711) llm: Model set to: qwen/qwen3-coder:free[0m
+Model set.
+mimi>  I (623281) llm: LLM tools raw response (898 bytes):                       {"id":"gen-1775796429-yDGaj52kNK4Esk8wtkF3","object":"chat.completion","created":1775796429,"model":"openai/gpt-oss-120b:free","provider": ...
+[0;32mI (623281) llm: Response: 2 bytes text, 0 tool calls, stop=end_turn[0m
+[0;32mI (624401) agent: Session saved for chat smoke_fallback_long[0m
+[0;32mI (624401) agent: Queue final response to websocket:smoke_fallback_long (2 bytes)[0m
+[0;32mI (624401) mimi: Dispatching response to websocket:smoke_fallback_long[0m
+[0;32mI (624401) agent: Free PSRAM: 8292600 bytes[0m
+[0;33mW (624411) httpd_txrx: httpd_sock_err: error in recv : 128[0m
+[0;33mW (624411) httpd_txrx: httpd_sock_err: error in recv : 128[0m
+[0;33mW (624411) httpd_ws: httpd_ws_recv_frame: WS frame is not properly masked.[0m
+[0;32mI (846411) feishu: Message from ou_8a2e4f1a20ae0910a416ec9a7af15ff9 in oc_a336f97a0d597b593806c6847bd006f4(p2p): 你好[0m
+[0;32mI (846411) agent: Processing message from feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (849171) skills: Skills summary: 296 bytes[0m
+[0;32mI (849171) context: System prompt built: 3678 bytes[0m
+[0;32mI (849181) agent: LLM turn context: channel=feishu chat_id=ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (849731) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (849741) llm: Calling LLM API with tools (provider: openrouter, model: qwen/qwen3-coder:free, body: 8449 bytes)[0m
+[0;32mI (849741) llm: LLM tools request (8449 bytes): {"model":"qwen/qwen3-coder:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ru ...[0m
+[0;32mI (850401) feishu: Got tenant access token (expires in 1895s)[0m
+[0;32mI (851631) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;32mI (851641) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;33mW (853891) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (858601) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (864641) llm: LLM tools raw response (343 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or ...[0m
+[1;31mE (864641) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Venice","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (864651) llm: OpenRouter fallback: model qwen/qwen3-coder:free unavailable, trying openai/gpt-oss-20b:free[0m
+[0;32mI (864661) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-20b:free, body: 8451 bytes)[0m
+[0;32mI (864661) llm: LLM tools request (8451 bytes): {"model":"openai/gpt-oss-20b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant  ...[0m
+[0;33mW (871091) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (879791) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (885741) llm: LLM tools raw response (928 bytes):                       {"id":"gen-1775796692-cgZURjHDMYwhZr0OXs9M","object":"chat.completion","created":1775796692,"model":"openai/gpt-oss-20b:free","provider":" ...[0m
+[0;32mI (885741) llm: Response: 39 bytes text, 0 tool calls, stop=end_turn[0m
+[0;33mW (885741) llm: OpenRouter fallback succeeded with model: openai/gpt-oss-20b:free[0m
+[0;32mI (886871) agent: Session saved for chat ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (886871) agent: Queue final response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (39 bytes)[0m
+[0;32mI (886871) agent: Free PSRAM: 8292600 bytes[0m
+[0;32mI (886871) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (887881) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (39 bytes)[0m
+[0;32mI (887891) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (39 bytes)[0m
+[0;32mI (903961) feishu: Message from ou_8a2e4f1a20ae0910a416ec9a7af15ff9 in oc_a336f97a0d597b593806c6847bd006f4(p2p): 今天天气[0m
+[0;32mI (903961) agent: Processing message from feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (906751) skills: Skills summary: 296 bytes[0m
+[0;32mI (906751) context: System prompt built: 3678 bytes[0m
+[0;32mI (906751) agent: LLM turn context: channel=feishu chat_id=ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (906761) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (906771) llm: Calling LLM API with tools (provider: openrouter, model: qwen/qwen3-coder:free, body: 8563 bytes)[0m
+[0;32mI (906771) llm: LLM tools request (8563 bytes): {"model":"qwen/qwen3-coder:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ru ...[0m
+[0;32mI (907751) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;32mI (907751) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;33mW (912361) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (916971) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (922401) llm: LLM tools raw response (343 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or ...[0m
+[1;31mE (922401) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Venice","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (922401) llm: OpenRouter fallback: model qwen/qwen3-coder:free unavailable, trying openai/gpt-oss-20b:free[0m
+[0;32mI (922411) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-20b:free, body: 8565 bytes)[0m
+[0;32mI (922421) llm: LLM tools request (8565 bytes): {"model":"openai/gpt-oss-20b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant  ...[0m
+[0;33mW (926081) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (931201) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (936731) llm: LLM tools raw response (352 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"openai/gpt-oss-20b:free is temporarily rate-limited upstream. Please retry shortly,  ...[0m
+[1;31mE (936731) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"openai/gpt-oss-20b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"OpenInference","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (936741) llm: OpenRouter fallback: model openai/gpt-oss-20b:free unavailable, trying minimax/minimax-m2.5:free[0m
+[0;32mI (936751) llm: Calling LLM API with tools (provider: openrouter, model: minimax/minimax-m2.5:free, body: 8567 bytes)[0m
+[0;32mI (936751) llm: LLM tools request (8567 bytes): {"model":"minimax/minimax-m2.5:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistan ...[0m
+[0;32mI (943081) llm: LLM tools raw response (1428 bytes):                                                                   {"id":"gen-1775796748-b492ArfeaO2trwTWzLWK","object":"chat.completion","created":1775796748,"m ...[0m
+[0;32mI (943091) llm: Response: 0 bytes text, 1 tool calls, stop=tool_use[0m
+[0;33mW (943091) llm: OpenRouter fallback succeeded with model: minimax/minimax-m2.5:free[0m
+[0;32mI (943091) agent: Tool use iteration 1: 1 calls[0m
+[0;32mI (943091) tools: Executing tool: read_file[0m
+[0;32mI (943091) tool_files: read_file: /spiffs/skills/weather.md (573 bytes)[0m
+[0;32mI (943091) agent: Tool read_file result: 573 bytes[0m
+[0;32mI (943111) llm: Calling LLM API with tools (provider: openrouter, model: qwen/qwen3-coder:free, body: 9431 bytes)[0m
+[0;32mI (943111) llm: LLM tools request (9431 bytes): {"model":"qwen/qwen3-coder:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ru ...[0m
+[0;33mW (946771) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (951271) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (955421) ws: Client connected: ws_62 (fd=62)[0m
+[0;32mI (956701) llm: LLM tools raw response (343 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or ...[0m
+[1;31mE (956701) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Venice","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (956711) llm: OpenRouter fallback: model qwen/qwen3-coder:free unavailable, trying openai/gpt-oss-20b:free[0m
+[0;32mI (956721) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-20b:free, body: 9433 bytes)[0m
+[0;32mI (956721) llm: LLM tools request (9433 bytes): {"model":"openai/gpt-oss-20b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant  ...[0m
+[0;33mW (961511) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (966121) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (972371) llm: LLM tools raw response (1042 bytes):                                  {"id":"gen-1775796778-foAbM8AS8D8WGljvqZVD","object":"chat.completion","created":1775796778,"model":"openai/gpt-oss-20b:free"," ...[0m
+[0;32mI (972371) llm: Response: 75 bytes text, 0 tool calls, stop=end_turn[0m
+[0;33mW (972371) llm: OpenRouter fallback succeeded with model: openai/gpt-oss-20b:free[0m
+[0;32mI (972381) agent: Session saved for chat ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (972381) agent: Queue final response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (75 bytes)[0m
+[0;32mI (972391) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (972391) agent: Free PSRAM: 8292600 bytes[0m
+[0;32mI (973491) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (75 bytes)[0m
+[0;32mI (973501) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (75 bytes)[0m
+[0;32mI (1060231) feishu: Message from ou_8a2e4f1a20ae0910a416ec9a7af15ff9 in oc_a336f97a0d597b593806c6847bd006f4(p2p): 北京[0m
+[0;32mI (1060231) agent: Processing message from feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1063061) skills: Skills summary: 296 bytes[0m
+[0;32mI (1063061) context: System prompt built: 3678 bytes[0m
+[0;32mI (1063061) agent: LLM turn context: channel=feishu chat_id=ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1063071) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1063081) llm: Calling LLM API with tools (provider: openrouter, model: qwen/qwen3-coder:free, body: 8707 bytes)[0m
+[0;32mI (1063081) llm: LLM tools request (8707 bytes): {"model":"qwen/qwen3-coder:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ru ...[0m
+[1;31mE (1063101) esp-tls: Failed to create socket (family 2 socktype 1 protocol 0)[0m
+[1;31mE (1063101) esp-tls: Failed to open new connection[0m
+[1;31mE (1063101) transport_base: Failed to open a new connection[0m
+[1;31mE (1063111) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1063111) llm: LLM call retry 1/2 after err=ESP_ERR_HTTP_CONNECT status=0 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[1;31mE (1063911) esp-tls: Failed to create socket (family 2 socktype 1 protocol 0)[0m
+[1;31mE (1063911) esp-tls: Failed to open new connection[0m
+[1;31mE (1063911) transport_base: Failed to open a new connection[0m
+[1;31mE (1063911) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1063911) llm: LLM call retry 2/2 after err=ESP_ERR_HTTP_CONNECT status=0 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (1064221) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;32mI (1064221) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;32mI (1070371) llm: LLM tools raw response (343 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or ...[0m
+[1;31mE (1070371) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Venice","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (1070371) llm: OpenRouter fallback: model qwen/qwen3-coder:free unavailable, trying openai/gpt-oss-20b:free[0m
+[0;32mI (1070391) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-20b:free, body: 8709 bytes)[0m
+[0;32mI (1070391) llm: LLM tools request (8709 bytes): {"model":"openai/gpt-oss-20b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant  ...[0m
+[0;33mW (1075391) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;32mI (1080651) llm: LLM tools raw response (1134 bytes):                                  {"id":"gen-1775796887-21Czb5V1ho1yghWOis2q","object":"chat.completion","created":1775796887,"model":"openai/gpt-oss-20b:free"," ...[0m
+[0;32mI (1080651) llm: Response: 0 bytes text, 1 tool calls, stop=tool_use[0m
+[0;33mW (1080651) llm: OpenRouter fallback succeeded with model: openai/gpt-oss-20b:free[0m
+[0;32mI (1080661) agent: Tool use iteration 1: 1 calls[0m
+[0;32mI (1080661) tools: Executing tool: web_search[0m
+[0;32mI (1080661) agent: Tool web_search result: 107 bytes[0m
+[0;32mI (1080671) llm: Calling LLM API with tools (provider: openrouter, model: qwen/qwen3-coder:free, body: 9082 bytes)[0m
+[0;32mI (1080671) llm: LLM tools request (9082 bytes): {"model":"qwen/qwen3-coder:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ru ...[0m
+[0;33mW (1086551) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (1091161) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (1096261) llm: LLM tools raw response (343 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or ...[0m
+[1;31mE (1096261) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Venice","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (1096261) llm: OpenRouter fallback: model qwen/qwen3-coder:free unavailable, trying openai/gpt-oss-20b:free[0m
+[0;32mI (1096281) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-20b:free, body: 9084 bytes)[0m
+[0;32mI (1096281) llm: LLM tools request (9084 bytes): {"model":"openai/gpt-oss-20b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant  ...[0m
+[0;33mW (1099861) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;32mI (1107641) llm: LLM tools raw response (1327 bytes):                                                                              {"id":"gen-1775796911-IfmussTK7BQCi9kJYmfJ","object":"chat.completion","created":17 ...[0m
+[0;32mI (1107641) llm: Response: 248 bytes text, 0 tool calls, stop=end_turn[0m
+[0;33mW (1107641) llm: OpenRouter fallback succeeded with model: openai/gpt-oss-20b:free[0m
+[0;32mI (1107661) agent: Session saved for chat ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1107661) agent: Queue final response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (248 bytes)[0m
+[0;32mI (1107661) agent: Free PSRAM: 8292600 bytes[0m
+[0;32mI (1107661) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1108771) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (248 bytes)[0m
+[0;32mI (1108771) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (248 bytes)[0m
+[0;32mI (1155761) feishu: Message from ou_8a2e4f1a20ae0910a416ec9a7af15ff9 in oc_a336f97a0d597b593806c6847bd006f4(p2p): 你的大模型版本是哈[0m
+[0;32mI (1155771) agent: Processing message from feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1158601) skills: Skills summary: 296 bytes[0m
+[0;32mI (1158601) context: System prompt built: 3678 bytes[0m
+[0;32mI (1158601) agent: LLM turn context: channel=feishu chat_id=ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1158611) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1158621) llm: Calling LLM API with tools (provider: openrouter, model: qwen/qwen3-coder:free, body: 9045 bytes)[0m
+[0;32mI (1158621) llm: LLM tools request (9045 bytes): {"model":"qwen/qwen3-coder:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant ru ...[0m
+[1;31mE (1158631) esp-tls: Failed to create socket (family 2 socktype 1 protocol 0)[0m
+[1;31mE (1158631) esp-tls: Failed to open new connection[0m
+[1;31mE (1158631) transport_base: Failed to open a new connection[0m
+[1;31mE (1158631) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1158631) llm: LLM call retry 1/2 after err=ESP_ERR_HTTP_CONNECT status=0 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[1;31mE (1159431) esp-tls: Failed to create socket (family 2 socktype 1 protocol 0)[0m
+[1;31mE (1159431) esp-tls: Failed to open new connection[0m
+[1;31mE (1159431) transport_base: Failed to open a new connection[0m
+[1;31mE (1159431) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1159431) llm: LLM call retry 2/2 after err=ESP_ERR_HTTP_CONNECT status=0 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (1159461) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;32mI (1159461) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (22 bytes)[0m
+[0;32mI (1167241) llm: LLM tools raw response (343 bytes): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or ...[0m
+[1;31mE (1167241) llm: API error 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Venice","is_byok":false}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (1167251) llm: OpenRouter fallback: model qwen/qwen3-coder:free unavailable, trying openai/gpt-oss-20b:free[0m
+[0;32mI (1167261) llm: Calling LLM API with tools (provider: openrouter, model: openai/gpt-oss-20b:free, body: 9047 bytes)[0m
+[0;32mI (1167261) llm: LLM tools request (9047 bytes): {"model":"openai/gpt-oss-20b:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistant  ...[0m
+[0;33mW (1172981) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (1178401) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (1184961) llm: LLM tools raw response (314 bytes): {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-R ...[0m
+[1;31mE (1184961) llm: API error 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1775865600000"},"provider_name":null}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[0;33mW (1184961) llm: OpenRouter fallback: model openai/gpt-oss-20b:free unavailable, trying minimax/minimax-m2.5:free[0m
+[0;32mI (1184981) llm: Calling LLM API with tools (provider: openrouter, model: minimax/minimax-m2.5:free, body: 9049 bytes)[0m
+[0;32mI (1184981) llm: LLM tools request (9049 bytes): {"model":"minimax/minimax-m2.5:free","max_completion_tokens":4096,"messages":[{"role":"system","content":"# MimiClaw\n\nYou are MimiClaw, a personal AI assistan ...[0m
+[0;33mW (1188441) llm: LLM call retry 1/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=800ms[0m
+[0;33mW (1195611) llm: LLM call retry 2/2 after err=ESP_OK status=429 provider=openrouter host=openrouter.ai backoff=1600ms[0m
+[0;32mI (1200731) llm: LLM tools raw response (314 bytes): {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-R ...[0m
+[1;31mE (1200731) llm: API error 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1775865600000"},"provider_name":null}},"user_id":"user_3B4vVJ2zx8nZVALdrLI2EJ7zISS"}[0m
+[1;31mE (1200731) agent: LLM call failed: ESP_FAIL[0m
+[0;32mI (1200731) mimi: Dispatching response to feishu:ou_8a2e4f1a20ae0910a416ec9a7af15ff9[0m
+[0;32mI (1200731) agent: Free PSRAM: 8292600 bytes[0m
+[0;32mI (1201651) feishu: Sent to ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (30 bytes)[0m
+[0;32mI (1201651) mimi: Feishu send success for ou_8a2e4f1a20ae0910a416ec9a7af15ff9 (30 bytes)[0m
+
+***ERROR*** A stack overflow in task Tmr Svc has been detected.
+
+
+Backtrace: 0x4037e255:0x3fcadc30 0x4037e21d:0x3fcadc50 0x4037f346:0x3fcadc70 0x40380d1f:0x3fcadcf0 0x4037f40c:0x3fcadd10 0x4037f402:0x00000000 |<-CORRUPTED
+
+
+
+
+ELF file SHA256: 7055b0058
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037e3f5
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (27) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (27) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (28) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (29) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (29) boot: End of partition table[0m
+[0;32mI (29) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e818h (256024) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e840 vaddr=3fc9d200 size=017d8h (  6104) load[0m
+[0;32mI (69) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c5394h (807828) map[0m
+[0;32mI (190) esp_image: segment 3: paddr=001253bc vaddr=3fc9e9d8 size=03934h ( 14644) load[0m
+[0;32mI (193) esp_image: segment 4: paddr=00128cf8 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (212) esp_image: segment 5: paddr=00141ebc vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (222) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (223) boot: Disabling RNG early entropy source...[0m
+[0;32mI (224) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (224) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (224) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (224) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (224) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (225) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (225) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (225) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (225) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (225) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (226) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (226) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (227) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (227) esp_psram: Speed: 80MHz[0m
+[0;32mI (227) cpu_start: Multicore app[0m
+[0;32mI (236) cpu_start: Pro cpu start user code[0m
+[0;32mI (236) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (236) app_init: Application information:[0m
+[0;32mI (236) app_init: Project name:     mimiclaw[0m
+[0;32mI (236) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (237) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (237) app_init: ELF file SHA256:  7055b0058...[0m
+[0;32mI (237) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (237) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (237) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (237) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (237) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (238) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (238) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (238) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (239) spi_flash: detected chip: boya[0m
+[0;32mI (239) spi_flash: flash io: qio[0m
+[0;32mI (240) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (240) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (241) main_task: Started on CPU0[0m
+[0;32mI (251) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (251) main_task: Calling app_main()[0m
+[0;32mI (251) mimi: ========================================[0m
+[0;32mI (251) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (251) mimi: ========================================[0m
+[0;32mI (251) mimi: Internal free: 302015 bytes[0m
+[0;32mI (251) mimi: PSRAM free:    8386192 bytes[0m
+[0;32mI (881) mimi: SPIFFS: total=11378081, used=9036[0m
+[0;32mI (881) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (881) memory: Memory store initialized at /spiffs[0m
+[0;32mI (881) skills: Initializing skills system[0m
+[0;32mI (1221) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1221) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1221) pp: pp rom version: e7ae62f[0m
+[0;32mI (1221) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1231) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1241) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1241) wifi:wifi certification version: v7.0[0m
+[0;32mI (1241) wifi:config NVS flash: enabled[0m
+[0;32mI (1241) wifi:config nano formatting: disabled[0m
+[0;32mI (1241) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1241) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1241) wifi:Init management short buffer num: 32[0m
+[0;32mI (1241) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1241) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1241) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1241) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1241) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1241) wifi_init: rx ba win: 3[0m
+[0;32mI (1241) wifi_init: accept mbox: 6[0m
+[0;32mI (1241) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1241) wifi_init: udp mbox: 6[0m
+[0;32mI (1241) wifi_init: tcp mbox: 6[0m
+[0;32mI (1241) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1241) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1241) wifi_init: tcp mss: 1440[0m
+[0;32mI (1241) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1241) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1241) wifi: WiFi manager initialized[0m
+[0;32mI (1241) llm: LLM proxy initialized (provider: openrouter, model: qwen/qwen3-coder:free)[0m
+[0;33mW (1241) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1241) tools: Registered tool: web_search[0m
+[0;32mI (1241) tools: Registered tool: get_current_time[0m
+[0;32mI (1241) tools: Registered tool: read_file[0m
+[0;32mI (1241) tools: Registered tool: write_file[0m
+[0;32mI (1241) tools: Registered tool: edit_file[0m
+[0;32mI (1241) tools: Registered tool: list_dir[0m
+[0;32mI (1241) tools: Registered tool: cron_add[0m
+[0;32mI (1241) tools: Registered tool: cron_list[0m
+[0;32mI (1241) tools: Registered tool: cron_remove[0m
+[0;32mI (1241) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1241) tools: Registered tool: gpio_write[0m
+[0;32mI (1241) tools: Registered tool: gpio_read[0m
+[0;32mI (1241) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1251) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1251) tools: Tool registry initialized[0m
+[0;32mI (1651) cron: No cron file found, starting fresh[0m
+[0;32mI (1651) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1651) agent: Agent loop initialized[0m
+[0;32mI (1651) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2641) cli: Serial CLI started
+[0;32mI (2641) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2651) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2651) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2691) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (2781) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2781) wifi:enable tsf[0m
+[0;32mI (2781) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2791) wifi: Scanning nearby APs...[0m
+[0;32mI (5491) wifi: Found 11 APs:[0m
+[0;32mI (5491) wifi:   [1] SSID=mi2023 RSSI=-39 CH=6 Auth=3[0m
+[0;32mI (5491) wifi:   [2] SSID=CU_PZu7 RSSI=-50 CH=3 Auth=4[0m
+[0;32mI (5491) wifi:   [3] SSID=CU_Ug6m RSSI=-68 CH=1 Auth=3[0m
+[0;32mI (5491) wifi:   [4] SSID=501 RSSI=-68 CH=11 Auth=3[0m
+[0;32mI (5491) wifi:   [5] SSID= RSSI=-68 CH=11 Auth=3[0m
+[0;32mI (5491) wifi:   [6] SSID=TP-LINK_9BBD98 RSSI=-72 CH=11 Auth=4[0m
+[0;32mI (5491) wifi:   [7] SSID=AWA184 RSSI=-77 CH=13 Auth=4[0m
+[0;32mI (5491) wifi:   [8] SSID=Feng RSSI=-78 CH=10 Auth=4[0m
+[0;32mI (5491) wifi:   [9] SSID=CMCC-ECen RSSI=-85 CH=1 Auth=4[0m
+[0;32mI (5491) wifi:   [10] SSID=CU_SFbc RSSI=-86 CH=2 Auth=3[0m
+[0;32mI (5491) wifi:   [11] SSID= RSSI=-87 CH=6 Auth=3[0m
+[0;32mI (5491) mimi: Waiting for WiFi connection...[0m
+[0;32mI (5501) wifi:new:<6,1>, old:<1,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (5501) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (5511) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (5511) wifi:state: assoc -> init (0x6c0)[0m
+[0;32mI (5531) wifi:new:<6,0>, old:<6,1>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (5531) wifi: Disconnected (reason=203:ASSOC_FAIL)[0m
+[0;33mW (5531) wifi: Disconnected, retry 1/10 in 1000ms[0m
+[0;33mW (8931) wifi: Disconnected (reason=205:CONNECTION_FAIL)[0m
+[0;33mW (8931) wifi: Disconnected, retry 2/10 in 2000ms[0m
+[0;32mI (10931) wifi:new:<6,1>, old:<6,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10931) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (10941) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (10941) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (11081) wifi:connected with mi2023, aid = 2, channel 6, 40U, bssid = c2:af:81:ca:4d:a1[0m
+[0;32mI (11081) wifi:security: WPA2-PSK, phy: bgn, rssi: -40[0m
+[0;32mI (11081) wifi:pm start, type: 1[0m
+
+[0;32mI (11081) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (11081) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (11091) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (12151) esp_netif_handlers: sta ip: 192.168.3.80, mask: 255.255.255.0, gw: 192.168.3.1[0m
+[0;32mI (12151) wifi: Connected! IP: 192.168.3.80[0m
+[0;32mI (12151) mimi: WiFi connected: 192.168.3.80[0m
+[0;32mI (12151) tool_time: Fetching current time...[0m
+[0;32mI (12151) wifi:<ba-add>idx:0 (ifx:0, c2:af:81:ca:4d:a1), tid:0, ssn:2, winSize:64[0m
+[1;31mE (22181) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (22181) esp-tls: Failed to open new connection[0m
+[1;31mE (22181) transport_base: Failed to open a new connection[0m
+[1;31mE (22181) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (22181) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (22181) mimi: Time sync attempt 1/5 failed, retrying...[0m
+[0;32mI (24181) tool_time: Fetching current time...[0m
+[1;31mE (34191) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (34191) esp-tls: Failed to open new connection[0m
+[1;31mE (34191) transport_base: Failed to open a new connection[0m
+[1;31mE (34191) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (34191) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (34191) mimi: Time sync attempt 2/5 failed, retrying...[0m
+[0;32mI (36191) tool_time: Fetching current time...[0m
+[0;32mI (39561) wifi:<ba-add>idx:1 (ifx:0, c2:af:81:ca:4d:a1), tid:3, ssn:0, winSize:64[0m
+[1;31mE (46201) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (46201) esp-tls: Failed to open new connection[0m
+[1;31mE (46201) transport_base: Failed to open a new connection[0m
+[1;31mE (46201) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (46201) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (46201) mimi: Time sync attempt 3/5 failed, retrying...[0m
+[0;32mI (48201) tool_time: Fetching current time...[0m
+[1;31mE (58211) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (58211) esp-tls: Failed to open new connection[0m
+[1;31mE (58211) transport_base: Failed to open a new connection[0m
+[1;31mE (58211) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (58211) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (58211) mimi: Time sync attempt 4/5 failed, retrying...[0m
+[0;32mI (60211) tool_time: Fetching current time...[0m
+[1;31mE (70221) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (70221) esp-tls: Failed to open new connection[0m
+[1;31mE (70221) transport_base: Failed to open a new connection[0m
+[1;31mE (70221) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (70221) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (70221) mimi: Time sync attempt 5/5 failed, retrying...[0m
+[0;33mW (72221) mimi: Time sync still invalid; LLM TLS may fail until clock is corrected[0m
+[0;32mI (72221) onboard: ========================================[0m
+[0;32mI (72221) onboard:   Starting WiFi Configuration Portal[0m
+[0;32mI (72221) onboard: ========================================[0m
+[0;32mI (72221) wifi:mode : sta (a0:85:e3:f0:7f:24) + softAP (a0:85:e3:f0:7f:25)[0m
+[0;32mI (72221) wifi:Total power save buffer number: 16[0m
+[0;32mI (72221) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72221) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72231) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72231) wifi:Total power save buffer number: 16[0m
+[0;32mI (72231) onboard: Soft AP started: MimiClaw-7F25 (open)[0m
+[0;32mI (72231) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72241) onboard: HTTP server started on port 80[0m
+[0;32mI (72241) onboard: Connect to MimiClaw-XXXX WiFi, then open http://192.168.4.1[0m
+[0;32mI (72241) onboard: Local admin portal stays available while STA is connected[0m
+[0;32mI (72241) mimi: Outbound dispatch started[0m
+[0;32mI (72241) agent: agent_loop task created with stack=24576 bytes[0m
+[0;32mI (72241) agent: Agent loop started on core 1[0m
+[0;32mI (72241) feishu: Feishu WebSocket mode enabled[0m
+[0;32mI (72241) cron: Cron service started (0 jobs, check every 60s)[0m
+[0;32mI (72241) heartbeat: Heartbeat started (every 30 min)[0m
+[0;32mI (72251) ws: WebSocket server started on port 18789[0m
+[0;32mI (72251) mimi: All services started![0m
+[0;32mI (72251) mimi: MimiClaw ready. Type 'help' for CLI commands.[0m
+[0;32mI (72251) main_task: Returned from app_main()[0m
+[0;32mI (72951) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (72961) websocket_client: Started[0m
+[0;32mI (73471) feishu: Feishu WS connected (total connects: 1)[0m
+[0;32mI (441821) ws: Client connected: ws_61 (fd=61)[0m
+
+***ERROR*** A stack overflow in task Tmr Svc has been detected.
+
+
+Backtrace: 0x4037e255:0x3fcaddf0 0x4037e21d:0x3fcade10 0x4037f346:0x3fcade30 0x40380d1f:0x3fcadeb0 0x4037f40c:0x3fcaded0 0x4037f402:0x3fcadefc |<-CORRUPTED
+
+
+
+
+ELF file SHA256: 7055b0058
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037e3f5
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (27) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (27) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (28) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (28) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (29) boot: End of partition table[0m
+[0;32mI (29) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e818h (256024) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e840 vaddr=3fc9d200 size=017d8h (  6104) load[0m
+[0;32mI (69) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c5394h (807828) map[0m
+[0;32mI (189) esp_image: segment 3: paddr=001253bc vaddr=3fc9e9d8 size=03934h ( 14644) load[0m
+[0;32mI (192) esp_image: segment 4: paddr=00128cf8 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (212) esp_image: segment 5: paddr=00141ebc vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (222) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (222) boot: Disabling RNG early entropy source...[0m
+[0;32mI (223) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (223) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (224) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (224) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (224) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (224) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (225) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (225) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (225) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (225) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (225) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (226) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (227) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (227) esp_psram: Speed: 80MHz[0m
+[0;32mI (227) cpu_start: Multicore app[0m
+[0;32mI (236) cpu_start: Pro cpu start user code[0m
+[0;32mI (236) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (236) app_init: Application information:[0m
+[0;32mI (236) app_init: Project name:     mimiclaw[0m
+[0;32mI (236) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (236) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (236) app_init: ELF file SHA256:  7055b0058...[0m
+[0;32mI (237) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (237) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (237) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (237) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (237) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (237) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (238) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (238) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (239) spi_flash: detected chip: boya[0m
+[0;32mI (239) spi_flash: flash io: qio[0m
+[0;32mI (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (240) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (240) main_task: Started on CPU0[0m
+[0;32mI (250) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (250) main_task: Calling app_main()[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi: Internal free: 302015 bytes[0m
+[0;32mI (250) mimi: PSRAM free:    8386192 bytes[0m
+[0;32mI (880) mimi: SPIFFS: total=11378081, used=9036[0m
+[0;32mI (880) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (880) memory: Memory store initialized at /spiffs[0m
+[0;32mI (880) skills: Initializing skills system[0m
+[0;32mI (1220) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1220) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1220) pp: pp rom version: e7ae62f[0m
+[0;32mI (1220) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1230) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1230) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1240) wifi:wifi certification version: v7.0[0m
+[0;32mI (1240) wifi:config NVS flash: enabled[0m
+[0;32mI (1240) wifi:config nano formatting: disabled[0m
+[0;32mI (1240) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1240) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1240) wifi:Init management short buffer num: 32[0m
+[0;32mI (1240) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1240) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1240) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1240) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1240) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1240) wifi_init: rx ba win: 3[0m
+[0;32mI (1240) wifi_init: accept mbox: 6[0m
+[0;32mI (1240) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1240) wifi_init: udp mbox: 6[0m
+[0;32mI (1240) wifi_init: tcp mbox: 6[0m
+[0;32mI (1240) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1240) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1240) wifi_init: tcp mss: 1440[0m
+[0;32mI (1240) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1240) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1240) wifi: WiFi manager initialized[0m
+[0;32mI (1240) llm: LLM proxy initialized (provider: openrouter, model: qwen/qwen3-coder:free)[0m
+[0;33mW (1240) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1240) tools: Registered tool: web_search[0m
+[0;32mI (1240) tools: Registered tool: get_current_time[0m
+[0;32mI (1240) tools: Registered tool: read_file[0m
+[0;32mI (1240) tools: Registered tool: write_file[0m
+[0;32mI (1240) tools: Registered tool: edit_file[0m
+[0;32mI (1240) tools: Registered tool: list_dir[0m
+[0;32mI (1240) tools: Registered tool: cron_add[0m
+[0;32mI (1240) tools: Registered tool: cron_list[0m
+[0;32mI (1240) tools: Registered tool: cron_remove[0m
+[0;32mI (1240) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1240) tools: Registered tool: gpio_write[0m
+[0;32mI (1240) tools: Registered tool: gpio_read[0m
+[0;32mI (1240) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1250) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1250) tools: Tool registry initialized[0m
+[0;32mI (1650) cron: No cron file found, starting fresh[0m
+[0;32mI (1650) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1650) agent: Agent loop initialized[0m
+[0;32mI (1650) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2640) cli: Serial CLI started
+[0;32mI (2640) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2650) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2650) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2690) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (2710) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2710) wifi:enable tsf[0m
+[0;32mI (2710) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2710) wifi: Scanning nearby APs...[0m
+[0;32mI (5410) wifi: Found 15 APs:[0m
+[0;32mI (5410) wifi:   [1] SSID=mi2023 RSSI=-42 CH=6 Auth=3[0m
+[0;32mI (5410) wifi:   [2] SSID=CU_PZu7 RSSI=-50 CH=3 Auth=4[0m
+[0;32mI (5410) wifi:   [3] SSID=TP-LINK_9BBD98 RSSI=-70 CH=11 Auth=4[0m
+[0;32mI (5410) wifi:   [4] SSID=501 RSSI=-72 CH=11 Auth=3[0m
+[0;32mI (5410) wifi:   [5] SSID= RSSI=-72 CH=11 Auth=3[0m
+[0;32mI (5410) wifi:   [6] SSID=Feng RSSI=-79 CH=10 Auth=4[0m
+[0;32mI (5410) wifi:   [7] SSID=AWA184 RSSI=-81 CH=13 Auth=4[0m
+[0;32mI (5410) wifi:   [8] SSID=CU_2HFp RSSI=-82 CH=9 Auth=3[0m
+[0;32mI (5410) wifi:   [9] SSID=CMCC-ECen RSSI=-85 CH=1 Auth=4[0m
+[0;32mI (5410) wifi:   [10] SSID=666 RSSI=-85 CH=6 Auth=3[0m
+[0;32mI (5410) wifi:   [11] SSID= RSSI=-86 CH=6 Auth=3[0m
+[0;32mI (5410) wifi:   [12] SSID=bianlifeng.staff RSSI=-87 CH=1 Auth=0[0m
+[0;32mI (5410) wifi:   [13] SSID= RSSI=-88 CH=6 Auth=3[0m
+[0;32mI (5410) wifi:   [14] SSID=ying RSSI=-89 CH=1 Auth=4[0m
+[0;32mI (5410) wifi:   [15] SSID=Feng RSSI=-90 CH=10 Auth=4[0m
+[0;32mI (5420) mimi: Waiting for WiFi connection...[0m
+[0;32mI (5450) wifi:new:<6,1>, old:<1,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (5450) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (5450) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (5460) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (5460) wifi:state: run -> init (0x2a0)[0m
+[0;32mI (5470) wifi:new:<6,0>, old:<6,1>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (5470) wifi: Disconnected (reason=2:AUTH_EXPIRE)[0m
+[0;33mW (5470) wifi: Disconnected, retry 1/10 in 1000ms[0m
+[0;33mW (8870) wifi: Disconnected (reason=205:CONNECTION_FAIL)[0m
+[0;33mW (8870) wifi: Disconnected, retry 2/10 in 2000ms[0m
+[0;32mI (10870) wifi:new:<6,1>, old:<6,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10870) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (10880) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (10890) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (10920) wifi:connected with mi2023, aid = 2, channel 6, 40U, bssid = c2:af:81:ca:4d:a1[0m
+[0;32mI (10920) wifi:security: WPA2-PSK, phy: bgn, rssi: -32[0m
+[0;32mI (10920) wifi:pm start, type: 1[0m
+
+[0;32mI (10920) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (10920) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (10980) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (12010) esp_netif_handlers: sta ip: 192.168.3.80, mask: 255.255.255.0, gw: 192.168.3.1[0m
+[0;32mI (12010) wifi: Connected! IP: 192.168.3.80[0m
+[0;32mI (12010) mimi: WiFi connected: 192.168.3.80[0m
+[0;32mI (12010) tool_time: Fetching current time...[0m
+[0;32mI (12010) wifi:<ba-add>idx:0 (ifx:0, c2:af:81:ca:4d:a1), tid:0, ssn:2, winSize:64[0m
+[1;31mE (22350) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (22350) esp-tls: Failed to open new connection[0m
+[1;31mE (22350) transport_base: Failed to open a new connection[0m
+[1;31mE (22350) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (22350) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (22350) mimi: Time sync attempt 1/5 failed, retrying...[0m
+[0;32mI (24350) tool_time: Fetching current time...[0m
+[0;32mI (30030) wifi:<ba-add>idx:1 (ifx:0, c2:af:81:ca:4d:a1), tid:6, ssn:0, winSize:64[0m
+[1;31mE (34360) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (34360) esp-tls: Failed to open new connection[0m
+[1;31mE (34360) transport_base: Failed to open a new connection[0m
+[1;31mE (34360) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (34360) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (34360) mimi: Time sync attempt 2/5 failed, retrying...[0m
+[0;32mI (36360) tool_time: Fetching current time...[0m
+[1;31mE (46370) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (46370) esp-tls: Failed to open new connection[0m
+[1;31mE (46370) transport_base: Failed to open a new connection[0m
+[1;31mE (46370) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (46370) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (46370) mimi: Time sync attempt 3/5 failed, retrying...[0m
+[0;32mI (48370) tool_time: Fetching current time...[0m
+[1;31mE (58380) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (58380) esp-tls: Failed to open new connection[0m
+[1;31mE (58380) transport_base: Failed to open a new connection[0m
+[1;31mE (58380) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (58380) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (58380) mimi: Time sync attempt 4/5 failed, retrying...[0m
+[0;32mI (60380) tool_time: Fetching current time...[0m
+[1;31mE (70390) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (70390) esp-tls: Failed to open new connection[0m
+[1;31mE (70390) transport_base: Failed to open a new connection[0m
+[1;31mE (70390) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (70390) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (70390) mimi: Time sync attempt 5/5 failed, retrying...[0m
+[0;33mW (72390) mimi: Time sync still invalid; LLM TLS may fail until clock is corrected[0m
+[0;32mI (72390) onboard: ========================================[0m
+[0;32mI (72390) onboard:   Starting WiFi Configuration Portal[0m
+[0;32mI (72390) onboard: ========================================[0m
+[0;32mI (72390) wifi:mode : sta (a0:85:e3:f0:7f:24) + softAP (a0:85:e3:f0:7f:25)[0m
+[0;32mI (72390) wifi:Total power save buffer number: 16[0m
+[0;32mI (72390) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72390) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72400) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72400) wifi:Total power save buffer number: 16[0m
+[0;32mI (72400) onboard: Soft AP started: MimiClaw-7F25 (open)[0m
+[0;32mI (72400) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72410) onboard: HTTP server started on port 80[0m
+[0;32mI (72410) onboard: Connect to MimiClaw-XXXX WiFi, then open http://192.168.4.1[0m
+[0;32mI (72410) onboard: Local admin portal stays available while STA is connected[0m
+[0;32mI (72410) mimi: Outbound dispatch started[0m
+[0;32mI (72410) agent: agent_loop task created with stack=24576 bytes[0m
+[0;32mI (72410) agent: Agent loop started on core 1[0m
+[0;32mI (72410) feishu: Feishu WebSocket mode enabled[0m
+[0;32mI (72410) cron: Cron service started (0 jobs, check every 60s)[0m
+[0;32mI (72410) heartbeat: Heartbeat started (every 30 min)[0m
+[0;32mI (72420) ws: WebSocket server started on port 18789[0m
+[0;32mI (72420) mimi: All services started![0m
+[0;32mI (72420) mimi: MimiClaw ready. Type 'help' for CLI commands.[0m
+[0;32mI (72420) main_task: Returned from app_main()[0m
+[0;32mI (73040) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (73040) websocket_client: Started[0m
+[0;32mI (73650) feishu: Feishu WS connected (total connects: 1)[0m
+[0;32mI (1175150) wifi:new:<6,1>, old:<6,1>, ap:<6,1>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1175150) wifi:station: 72:dc:13:f5:43:0a join, AID=1, bgn, 40U[0m
+[0;32mI (1175330) wifi:<ba-add>idx:2 (ifx:1, 72:dc:13:f5:43:0a), tid:0, ssn:0, winSize:64[0m
+[0;32mI (1175650) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (1175690) wifi:<ba-add>idx:2 (ifx:1, 72:dc:13:f5:43:0a), tid:0, ssn:0, winSize:64[0m
+[0;32mI (1176100) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (1176160) wifi:<ba-add>idx:2 (ifx:1, 72:dc:13:f5:43:0a), tid:0, ssn:0, winSize:64[0m
+[0;32mI (1186650) wifi:[ADDBA]RX DELBA, reason:1, delete tid:0, initiator:1(originator)[0m
+[0;32mI (1186650) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (1186670) wifi:[ADDBA]RX DELBA, reason:1, delete tid:0, initiator:1(originator)[0m
+[0;32mI (1193390) wifi:station: 72:dc:13:f5:43:0a leave, AID = 1, reason = 3, bss_flags is 33786995, bss:0x3fce5770[0m
+[0;32mI (1193390) wifi:new:<6,1>, old:<6,1>, ap:<6,1>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1193390) wifi:new:<6,1>, old:<6,1>, ap:<6,1>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+
+***ERROR*** A stack overflow in task Tmr Svc has been detected.
+
+
+Backtrace: 0x4037e255:0x3fcadc90 0x4037e21d:0x3fcadcb0 0x4037f346:0x3fcadcd0 0x40380d1f:0x3fcadd50 0x4037f40c:0x3fcadd70 0x4037f402:0xa5a5a5a5 |<-CORRUPTED
+
+
+
+
+ELF file SHA256: 7055b0058
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037e3f5
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (27) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (27) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (28) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (28) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (29) boot: End of partition table[0m
+[0;32mI (29) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e818h (256024) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e840 vaddr=3fc9d200 size=017d8h (  6104) load[0m
+[0;32mI (69) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c5394h (807828) map[0m
+[0;32mI (189) esp_image: segment 3: paddr=001253bc vaddr=3fc9e9d8 size=03934h ( 14644) load[0m
+[0;32mI (192) esp_image: segment 4: paddr=00128cf8 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (212) esp_image: segment 5: paddr=00141ebc vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (222) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (222) boot: Disabling RNG early entropy source...[0m
+[0;32mI (223) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (223) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (224) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (224) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (224) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (224) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (225) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (225) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (225) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (225) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (225) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (226) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (227) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (227) esp_psram: Speed: 80MHz[0m
+[0;32mI (227) cpu_start: Multicore app[0m
+[0;32mI (236) cpu_start: Pro cpu start user code[0m
+[0;32mI (236) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (236) app_init: Application information:[0m
+[0;32mI (236) app_init: Project name:     mimiclaw[0m
+[0;32mI (236) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (236) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (236) app_init: ELF file SHA256:  7055b0058...[0m
+[0;32mI (237) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (237) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (237) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (237) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (237) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (238) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (238) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (238) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (239) spi_flash: detected chip: boya[0m
+[0;32mI (239) spi_flash: flash io: qio[0m
+[0;32mI (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (240) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (240) main_task: Started on CPU0[0m
+[0;32mI (250) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (250) main_task: Calling app_main()[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi: Internal free: 302015 bytes[0m
+[0;32mI (250) mimi: PSRAM free:    8386192 bytes[0m
+[0;32mI (880) mimi: SPIFFS: total=11378081, used=9036[0m
+[0;32mI (880) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (880) memory: Memory store initialized at /spiffs[0m
+[0;32mI (880) skills: Initializing skills system[0m
+[0;32mI (1220) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1220) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1220) pp: pp rom version: e7ae62f[0m
+[0;32mI (1220) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1230) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1230) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1240) wifi:wifi certification version: v7.0[0m
+[0;32mI (1240) wifi:config NVS flash: enabled[0m
+[0;32mI (1240) wifi:config nano formatting: disabled[0m
+[0;32mI (1240) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1240) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1240) wifi:Init management short buffer num: 32[0m
+[0;32mI (1240) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1240) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1240) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1240) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1240) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1240) wifi_init: rx ba win: 3[0m
+[0;32mI (1240) wifi_init: accept mbox: 6[0m
+[0;32mI (1240) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1240) wifi_init: udp mbox: 6[0m
+[0;32mI (1240) wifi_init: tcp mbox: 6[0m
+[0;32mI (1240) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1240) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1240) wifi_init: tcp mss: 1440[0m
+[0;32mI (1240) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1240) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1240) wifi: WiFi manager initialized[0m
+[0;32mI (1240) llm: LLM proxy initialized (provider: openrouter, model: qwen/qwen3-coder:free)[0m
+[0;33mW (1240) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1240) tools: Registered tool: web_search[0m
+[0;32mI (1240) tools: Registered tool: get_current_time[0m
+[0;32mI (1240) tools: Registered tool: read_file[0m
+[0;32mI (1240) tools: Registered tool: write_file[0m
+[0;32mI (1240) tools: Registered tool: edit_file[0m
+[0;32mI (1240) tools: Registered tool: list_dir[0m
+[0;32mI (1240) tools: Registered tool: cron_add[0m
+[0;32mI (1240) tools: Registered tool: cron_list[0m
+[0;32mI (1240) tools: Registered tool: cron_remove[0m
+[0;32mI (1240) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1240) tools: Registered tool: gpio_write[0m
+[0;32mI (1240) tools: Registered tool: gpio_read[0m
+[0;32mI (1240) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1250) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1250) tools: Tool registry initialized[0m
+[0;32mI (1650) cron: No cron file found, starting fresh[0m
+[0;32mI (1650) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1650) agent: Agent loop initialized[0m
+[0;32mI (1650) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2640) cli: Serial CLI started
+[0;32mI (2640) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2650) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2650) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2690) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2690) wifi:enable tsf[0m
+[0;32mI (2690) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2690) wifi: Scanning nearby APs...[0m
+[0;32mI (5400) wifi: Found 14 APs:[0m
+[0;32mI (5400) wifi:   [1] SSID=mi2023 RSSI=-42 CH=6 Auth=3[0m
+[0;32mI (5400) wifi:   [2] SSID=CU_PZu7 RSSI=-56 CH=9 Auth=4[0m
+[0;32mI (5400) wifi:   [3] SSID=CU_Ug6m RSSI=-58 CH=8 Auth=3[0m
+[0;32mI (5400) wifi:   [4] SSID=TP-LINK_9BBD98 RSSI=-70 CH=11 Auth=4[0m
+[0;32mI (5400) wifi:   [5] SSID=501 RSSI=-72 CH=11 Auth=3[0m
+[0;32mI (5400) wifi:   [6] SSID= RSSI=-72 CH=11 Auth=3[0m
+[0;32mI (5400) wifi:   [7] SSID=AWA184 RSSI=-75 CH=13 Auth=4[0m
+[0;32mI (5400) wifi:   [8] SSID=Feng RSSI=-78 CH=10 Auth=4[0m
+[0;32mI (5400) wifi:   [9] SSID=CU_SFbc RSSI=-83 CH=2 Auth=3[0m
+[0;32mI (5400) wifi:   [10] SSID=CU_2HFp RSSI=-84 CH=9 Auth=3[0m
+[0;32mI (5400) wifi:   [11] SSID= RSSI=-86 CH=6 Auth=3[0m
+[0;32mI (5400) wifi:   [12] SSID=CCCCCCCCCCCCC RSSI=-87 CH=1 Auth=3[0m
+[0;32mI (5400) wifi:   [13] SSID= RSSI=-87 CH=6 Auth=3[0m
+[0;32mI (5400) wifi:   [14] SSID=Feng RSSI=-89 CH=10 Auth=4[0m
+[0;32mI (5410) mimi: Waiting for WiFi connection...[0m
+[0;32mI (5410) wifi:new:<6,1>, old:<1,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (5410) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (5420) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (5420) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (5420) wifi:state: run -> init (0x2a0)[0m
+[0;32mI (5440) wifi:new:<6,0>, old:<6,1>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (5440) wifi: Disconnected (reason=2:AUTH_EXPIRE)[0m
+[0;33mW (5440) wifi: Disconnected, retry 1/10 in 1000ms[0m
+[0;33mW (8840) wifi: Disconnected (reason=205:CONNECTION_FAIL)[0m
+[0;33mW (8840) wifi: Disconnected, retry 2/10 in 2000ms[0m
+[0;32mI (10840) wifi:new:<6,1>, old:<6,0>, ap:<255,255>, sta:<6,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10840) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (10850) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (10850) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (10880) wifi:connected with mi2023, aid = 2, channel 6, 40U, bssid = c2:af:81:ca:4d:a1[0m
+[0;32mI (10880) wifi:security: WPA2-PSK, phy: bgn, rssi: -42[0m
+[0;32mI (10880) wifi:pm start, type: 1[0m
+
+[0;32mI (10880) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (10880) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (10890) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (11950) esp_netif_handlers: sta ip: 192.168.3.80, mask: 255.255.255.0, gw: 192.168.3.1[0m
+[0;32mI (11950) wifi: Connected! IP: 192.168.3.80[0m
+[0;32mI (11950) mimi: WiFi connected: 192.168.3.80[0m
+[0;32mI (11950) tool_time: Fetching current time...[0m
+[0;32mI (11950) wifi:<ba-add>idx:0 (ifx:0, c2:af:81:ca:4d:a1), tid:0, ssn:2, winSize:64[0m
+[1;31mE (21980) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (21980) esp-tls: Failed to open new connection[0m
+[1;31mE (21980) transport_base: Failed to open a new connection[0m
+[1;31mE (21980) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (21980) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (21980) mimi: Time sync attempt 1/5 failed, retrying...[0m
+[0;32mI (23980) tool_time: Fetching current time...[0m
+[1;31mE (33990) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (33990) esp-tls: Failed to open new connection[0m
+[1;31mE (33990) transport_base: Failed to open a new connection[0m
+[1;31mE (33990) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (33990) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (33990) mimi: Time sync attempt 2/5 failed, retrying...[0m
+[0;32mI (34350) wifi:<ba-add>idx:1 (ifx:0, c2:af:81:ca:4d:a1), tid:3, ssn:0, winSize:64[0m
+[0;32mI (35990) tool_time: Fetching current time...[0m
+[1;31mE (46000) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (46000) esp-tls: Failed to open new connection[0m
+[1;31mE (46000) transport_base: Failed to open a new connection[0m
+[1;31mE (46000) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (46000) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (46000) mimi: Time sync attempt 3/5 failed, retrying...[0m
+[0;32mI (48000) tool_time: Fetching current time...[0m
+[1;31mE (58010) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (58010) esp-tls: Failed to open new connection[0m
+[1;31mE (58010) transport_base: Failed to open a new connection[0m
+[1;31mE (58010) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (58010) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (58010) mimi: Time sync attempt 4/5 failed, retrying...[0m
+[0;32mI (60010) tool_time: Fetching current time...[0m
+[1;31mE (70020) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (70020) esp-tls: Failed to open new connection[0m
+[1;31mE (70020) transport_base: Failed to open a new connection[0m
+[1;31mE (70020) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (70020) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (70020) mimi: Time sync attempt 5/5 failed, retrying...[0m
+[0;33mW (72020) mimi: Time sync still invalid; LLM TLS may fail until clock is corrected[0m
+[0;32mI (72020) onboard: ========================================[0m
+[0;32mI (72020) onboard:   Starting WiFi Configuration Portal[0m
+[0;32mI (72020) onboard: ========================================[0m
+[0;32mI (72020) wifi:mode : sta (a0:85:e3:f0:7f:24) + softAP (a0:85:e3:f0:7f:25)[0m
+[0;32mI (72020) wifi:Total power save buffer number: 16[0m
+[0;32mI (72020) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72020) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72030) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72030) wifi:Total power save buffer number: 16[0m
+[0;32mI (72030) onboard: Soft AP started: MimiClaw-7F25 (open)[0m
+[0;32mI (72030) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72040) onboard: HTTP server started on port 80[0m
+[0;32mI (72040) onboard: Connect to MimiClaw-XXXX WiFi, then open http://192.168.4.1[0m
+[0;32mI (72040) onboard: Local admin portal stays available while STA is connected[0m
+[0;32mI (72040) mimi: Outbound dispatch started[0m
+[0;32mI (72040) agent: agent_loop task created with stack=24576 bytes[0m
+[0;32mI (72040) agent: Agent loop started on core 1[0m
+[0;32mI (72040) feishu: Feishu WebSocket mode enabled[0m
+[0;32mI (72040) cron: Cron service started (0 jobs, check every 60s)[0m
+[0;32mI (72040) heartbeat: Heartbeat started (every 30 min)[0m
+[0;32mI (72050) ws: WebSocket server started on port 18789[0m
+[0;32mI (72050) mimi: All services started![0m
+[0;32mI (72050) mimi: MimiClaw ready. Type 'help' for CLI commands.[0m
+[0;32mI (72050) main_task: Returned from app_main()[0m
+[0;32mI (72650) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (72660) websocket_client: Started[0m
+[0;32mI (73360) feishu: Feishu WS connected (total connects: 1)[0m
+[0;32mI (77980) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (77980) websocket_client: Started[0m
+[0;32mI (78450) feishu: Feishu WS connected (total connects: 2)[0m
+[0;32mI (83100) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (83100) websocket_client: Started[0m
+[0;32mI (83540) feishu: Feishu WS connected (total connects: 3)[0m
+[0;32mI (88000) wifi:new:<6,0>, old:<6,1>, ap:<6,1>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (88220) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (88220) websocket_client: Started[0m
+[0;32mI (88730) feishu: Feishu WS connected (total connects: 4)[0m
+[0;32mI (93440) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (93440) websocket_client: Started[0m
+[0;32mI (93900) feishu: Feishu WS connected (total connects: 5)[0m
+[0;32mI (233500) wifi:new:<6,0>, old:<6,0>, ap:<6,0>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (233500) wifi:station: e6:5d:15:29:e4:b3 join, AID=1, bgn, 20[0m
+[0;32mI (233670) wifi:<ba-add>idx:2 (ifx:1, e6:5d:15:29:e4:b3), tid:6, ssn:0, winSize:64[0m
+[0;32mI (234710) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (236580) wifi:<ba-add>idx:3 (ifx:1, e6:5d:15:29:e4:b3), tid:0, ssn:0, winSize:64[0m
+[0;32mI (237920) wifi:<ba-add>idx:4 (ifx:1, e6:5d:15:29:e4:b3), tid:1, ssn:0, winSize:64[0m
+[0;32mI (411400) wifi:<ba-add>idx:5 (ifx:1, e6:5d:15:29:e4:b3), tid:5, ssn:0, winSize:64[0m
+
+***ERROR*** A stack overflow in task Tmr Svc has been detected.
+
+
+Backtrace: 0x4037e255:0x3fcadcd0 0x4037e21d:0x3fcadcf0 0x4037f346:0x3fcadd10 0x40380d1f:0x3fcadd90 0x4037f40c:0x3fcaddb0 0x4037f402:0xa5a5a5a5 |<-CORRUPTED
+
+
+
+
+ELF file SHA256: 7055b0058
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037e3f5
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (27) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (27) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (28) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (29) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (29) boot: End of partition table[0m
+[0;32mI (29) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e818h (256024) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e840 vaddr=3fc9d200 size=017d8h (  6104) load[0m
+[0;32mI (69) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c5394h (807828) map[0m
+[0;32mI (189) esp_image: segment 3: paddr=001253bc vaddr=3fc9e9d8 size=03934h ( 14644) load[0m
+[0;32mI (192) esp_image: segment 4: paddr=00128cf8 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (212) esp_image: segment 5: paddr=00141ebc vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (222) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (222) boot: Disabling RNG early entropy source...[0m
+[0;32mI (223) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (224) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (224) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (224) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (224) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (224) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (225) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (225) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (225) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (225) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (226) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (226) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (227) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (227) esp_psram: Speed: 80MHz[0m
+[0;32mI (227) cpu_start: Multicore app[0m
+[0;32mI (236) cpu_start: Pro cpu start user code[0m
+[0;32mI (236) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (236) app_init: Application information:[0m
+[0;32mI (236) app_init: Project name:     mimiclaw[0m
+[0;32mI (236) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (236) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (237) app_init: ELF file SHA256:  7055b0058...[0m
+[0;32mI (237) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (237) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (237) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (237) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (237) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (238) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (238) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (238) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (239) spi_flash: detected chip: boya[0m
+[0;32mI (239) spi_flash: flash io: qio[0m
+[0;32mI (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (240) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (240) main_task: Started on CPU0[0m
+[0;32mI (250) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (250) main_task: Calling app_main()[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi: Internal free: 302015 bytes[0m
+[0;32mI (250) mimi: PSRAM free:    8386192 bytes[0m
+[0;32mI (880) mimi: SPIFFS: total=11378081, used=9036[0m
+[0;32mI (880) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (880) memory: Memory store initialized at /spiffs[0m
+[0;32mI (880) skills: Initializing skills system[0m
+[0;32mI (1220) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1220) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1220) pp: pp rom version: e7ae62f[0m
+[0;32mI (1220) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1230) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1250) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1250) wifi:wifi certification version: v7.0[0m
+[0;32mI (1250) wifi:config NVS flash: enabled[0m
+[0;32mI (1250) wifi:config nano formatting: disabled[0m
+[0;32mI (1250) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1250) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1250) wifi:Init management short buffer num: 32[0m
+[0;32mI (1250) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1250) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1250) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1250) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1250) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1250) wifi_init: rx ba win: 3[0m
+[0;32mI (1250) wifi_init: accept mbox: 6[0m
+[0;32mI (1250) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1250) wifi_init: udp mbox: 6[0m
+[0;32mI (1250) wifi_init: tcp mbox: 6[0m
+[0;32mI (1250) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1250) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1250) wifi_init: tcp mss: 1440[0m
+[0;32mI (1250) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1250) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1250) wifi: WiFi manager initialized[0m
+[0;32mI (1250) llm: LLM proxy initialized (provider: openrouter, model: qwen/qwen3-coder:free)[0m
+[0;33mW (1250) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1250) tools: Registered tool: web_search[0m
+[0;32mI (1250) tools: Registered tool: get_current_time[0m
+[0;32mI (1250) tools: Registered tool: read_file[0m
+[0;32mI (1250) tools: Registered tool: write_file[0m
+[0;32mI (1250) tools: Registered tool: edit_file[0m
+[0;32mI (1250) tools: Registered tool: list_dir[0m
+[0;32mI (1250) tools: Registered tool: cron_add[0m
+[0;32mI (1250) tools: Registered tool: cron_list[0m
+[0;32mI (1250) tools: Registered tool: cron_remove[0m
+[0;32mI (1250) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1250) tools: Registered tool: gpio_write[0m
+[0;32mI (1250) tools: Registered tool: gpio_read[0m
+[0;32mI (1250) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1260) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1260) tools: Tool registry initialized[0m
+[0;32mI (1660) cron: No cron file found, starting fresh[0m
+[0;32mI (1660) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1660) agent: Agent loop initialized[0m
+[0;32mI (1660) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2660) cli: Serial CLI started
+[0;32mI (2660) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2670) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2670) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2710) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (2800) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2800) wifi:enable tsf[0m
+[0;32mI (2800) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2800) wifi: Scanning nearby APs...[0m
+[0;32mI (5500) wifi: Found 10 APs:[0m
+[0;32mI (5500) wifi:   [1] SSID=mi2023 RSSI=-42 CH=6 Auth=3[0m
+[0;32mI (5500) wifi:   [2] SSID=CU_PZu7 RSSI=-52 CH=3 Auth=4[0m
+[0;32mI (5500) wifi:   [3] SSID=CU_Ug6m RSSI=-66 CH=2 Auth=3[0m
+[0;32mI (5500) wifi:   [4] SSID=AWA184 RSSI=-73 CH=13 Auth=4[0m
+[0;32mI (5500) wifi:   [5] SSID=TP-LINK_9BBD98 RSSI=-77 CH=11 Auth=4[0m
+[0;32mI (5500) wifi:   [6] SSID=501 RSSI=-77 CH=11 Auth=3[0m
+[0;32mI (5500) wifi:   [7] SSID=Feng RSSI=-79 CH=10 Auth=4[0m
+[0;32mI (5500) wifi:   [8] SSID=CU_2HFp RSSI=-82 CH=9 Auth=3[0m
+[0;32mI (5500) wifi:   [9] SSID=141 RSSI=-85 CH=6 Auth=3[0m
+[0;32mI (5500) wifi:   [10] SSID= RSSI=-87 CH=6 Auth=3[0m
+[0;32mI (5500) mimi: Waiting for WiFi connection...[0m
+[0;32mI (5510) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (5510) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (5520) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (5520) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (5530) wifi:state: run -> init (0x2a0)[0m
+[0;32mI (5540) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (5540) wifi: Disconnected (reason=2:AUTH_EXPIRE)[0m
+[0;33mW (5540) wifi: Disconnected, retry 1/10 in 1000ms[0m
+[0;33mW (8940) wifi: Disconnected (reason=205:CONNECTION_FAIL)[0m
+[0;33mW (8940) wifi: Disconnected, retry 2/10 in 2000ms[0m
+[0;32mI (10950) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10950) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (10960) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (10960) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (10990) wifi:connected with mi2023, aid = 2, channel 6, BW20, bssid = c2:af:81:ca:4d:a1[0m
+[0;32mI (10990) wifi:security: WPA2-PSK, phy: bgn, rssi: -34[0m
+[0;32mI (10990) wifi:pm start, type: 1[0m
+
+[0;32mI (10990) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (11000) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (11090) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (11560) wifi:<ba-add>idx:0 (ifx:0, c2:af:81:ca:4d:a1), tid:0, ssn:2, winSize:64[0m
+[0;32mI (12050) esp_netif_handlers: sta ip: 192.168.3.80, mask: 255.255.255.0, gw: 192.168.3.1[0m
+[0;32mI (12050) wifi: Connected! IP: 192.168.3.80[0m
+[0;32mI (12050) mimi: WiFi connected: 192.168.3.80[0m
+[0;32mI (12050) tool_time: Fetching current time...[0m
+[1;31mE (22230) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (22230) esp-tls: Failed to open new connection[0m
+[1;31mE (22230) transport_base: Failed to open a new connection[0m
+[1;31mE (22230) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (22230) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (22230) mimi: Time sync attempt 1/5 failed, retrying...[0m
+[0;32mI (24230) tool_time: Fetching current time...[0m
+[0;32mI (24920) wifi:<ba-add>idx:1 (ifx:0, c2:af:81:ca:4d:a1), tid:3, ssn:0, winSize:64[0m
+[1;31mE (34240) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (34240) esp-tls: Failed to open new connection[0m
+[1;31mE (34240) transport_base: Failed to open a new connection[0m
+[1;31mE (34240) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (34240) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (34240) mimi: Time sync attempt 2/5 failed, retrying...[0m
+[0;32mI (36240) tool_time: Fetching current time...[0m
+[1;31mE (46250) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (46250) esp-tls: Failed to open new connection[0m
+[1;31mE (46250) transport_base: Failed to open a new connection[0m
+[1;31mE (46250) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (46250) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (46250) mimi: Time sync attempt 3/5 failed, retrying...[0m
+[0;32mI (48250) tool_time: Fetching current time...[0m
+[1;31mE (58260) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (58260) esp-tls: Failed to open new connection[0m
+[1;31mE (58260) transport_base: Failed to open a new connection[0m
+[1;31mE (58260) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (58260) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (58260) mimi: Time sync attempt 4/5 failed, retrying...[0m
+[0;32mI (60260) tool_time: Fetching current time...[0m
+[1;31mE (70270) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (70270) esp-tls: Failed to open new connection[0m
+[1;31mE (70270) transport_base: Failed to open a new connection[0m
+[1;31mE (70270) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (70270) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (70270) mimi: Time sync attempt 5/5 failed, retrying...[0m
+[0;33mW (72270) mimi: Time sync still invalid; LLM TLS may fail until clock is corrected[0m
+[0;32mI (72270) onboard: ========================================[0m
+[0;32mI (72270) onboard:   Starting WiFi Configuration Portal[0m
+[0;32mI (72270) onboard: ========================================[0m
+[0;32mI (72270) wifi:mode : sta (a0:85:e3:f0:7f:24) + softAP (a0:85:e3:f0:7f:25)[0m
+[0;32mI (72270) wifi:Total power save buffer number: 16[0m
+[0;32mI (72270) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72270) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72280) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72280) wifi:Total power save buffer number: 16[0m
+[0;32mI (72280) onboard: Soft AP started: MimiClaw-7F25 (open)[0m
+[0;32mI (72280) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72290) onboard: HTTP server started on port 80[0m
+[0;32mI (72290) onboard: Connect to MimiClaw-XXXX WiFi, then open http://192.168.4.1[0m
+[0;32mI (72290) onboard: Local admin portal stays available while STA is connected[0m
+[0;32mI (72290) mimi: Outbound dispatch started[0m
+[0;32mI (72290) agent: agent_loop task created with stack=24576 bytes[0m
+[0;32mI (72290) agent: Agent loop started on core 1[0m
+[0;32mI (72290) feishu: Feishu WebSocket mode enabled[0m
+[0;32mI (72290) cron: Cron service started (0 jobs, check every 60s)[0m
+[0;32mI (72290) heartbeat: Heartbeat started (every 30 min)[0m
+[0;32mI (72300) ws: WebSocket server started on port 18789[0m
+[0;32mI (72300) mimi: All services started![0m
+[0;32mI (72300) mimi: MimiClaw ready. Type 'help' for CLI commands.[0m
+[0;32mI (72300) main_task: Returned from app_main()[0m
+[0;32mI (73460) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (73460) websocket_client: Started[0m
+[0;32mI (74030) feishu: Feishu WS connected (total connects: 1)[0m
+[0;32mI (80020) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (80020) websocket_client: Started[0m
+[0;32mI (80730) feishu: Feishu WS connected (total connects: 2)[0m
+
+***ERROR*** A stack overflow in task Tmr Svc has been detected.
+
+
+Backtrace: 0x4037e255:0x3fcadc90 0x4037e21d:0x3fcadcb0 0x4037f346:0x3fcadcd0 0x40380d1f:0x3fcadd50 0x4037f40c:0x3fcadd70 0x4037f402:0xa5a5a5a5 |<-CORRUPTED
+
+
+
+
+ELF file SHA256: 7055b0058
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037e3f5
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (27) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (27) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (28) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (28) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (29) boot: End of partition table[0m
+[0;32mI (29) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e818h (256024) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e840 vaddr=3fc9d200 size=017d8h (  6104) load[0m
+[0;32mI (69) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c5394h (807828) map[0m
+[0;32mI (189) esp_image: segment 3: paddr=001253bc vaddr=3fc9e9d8 size=03934h ( 14644) load[0m
+[0;32mI (192) esp_image: segment 4: paddr=00128cf8 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (212) esp_image: segment 5: paddr=00141ebc vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (222) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (222) boot: Disabling RNG early entropy source...[0m
+[0;32mI (223) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (223) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (224) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (224) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (224) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (224) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (225) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (225) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (225) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (225) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (225) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (226) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (227) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (227) esp_psram: Speed: 80MHz[0m
+[0;32mI (227) cpu_start: Multicore app[0m
+[0;32mI (236) cpu_start: Pro cpu start user code[0m
+[0;32mI (236) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (236) app_init: Application information:[0m
+[0;32mI (236) app_init: Project name:     mimiclaw[0m
+[0;32mI (236) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (236) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (236) app_init: ELF file SHA256:  7055b0058...[0m
+[0;32mI (237) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (237) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (237) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (237) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (237) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (237) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (238) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (238) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (239) spi_flash: detected chip: boya[0m
+[0;32mI (239) spi_flash: flash io: qio[0m
+[0;32mI (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (240) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (240) main_task: Started on CPU0[0m
+[0;32mI (250) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (250) main_task: Calling app_main()[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (250) mimi: ========================================[0m
+[0;32mI (250) mimi: Internal free: 302015 bytes[0m
+[0;32mI (250) mimi: PSRAM free:    8386192 bytes[0m
+[0;32mI (880) mimi: SPIFFS: total=11378081, used=9036[0m
+[0;32mI (880) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (880) memory: Memory store initialized at /spiffs[0m
+[0;32mI (880) skills: Initializing skills system[0m
+[0;32mI (1220) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1220) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1220) pp: pp rom version: e7ae62f[0m
+[0;32mI (1220) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1230) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1230) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1240) wifi:wifi certification version: v7.0[0m
+[0;32mI (1240) wifi:config NVS flash: enabled[0m
+[0;32mI (1240) wifi:config nano formatting: disabled[0m
+[0;32mI (1240) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1240) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1240) wifi:Init management short buffer num: 32[0m
+[0;32mI (1240) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1240) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1240) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1240) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1240) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1240) wifi_init: rx ba win: 3[0m
+[0;32mI (1240) wifi_init: accept mbox: 6[0m
+[0;32mI (1240) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1240) wifi_init: udp mbox: 6[0m
+[0;32mI (1240) wifi_init: tcp mbox: 6[0m
+[0;32mI (1240) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1240) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1240) wifi_init: tcp mss: 1440[0m
+[0;32mI (1240) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1240) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1240) wifi: WiFi manager initialized[0m
+[0;32mI (1240) llm: LLM proxy initialized (provider: openrouter, model: qwen/qwen3-coder:free)[0m
+[0;33mW (1240) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1240) tools: Registered tool: web_search[0m
+[0;32mI (1240) tools: Registered tool: get_current_time[0m
+[0;32mI (1240) tools: Registered tool: read_file[0m
+[0;32mI (1240) tools: Registered tool: write_file[0m
+[0;32mI (1240) tools: Registered tool: edit_file[0m
+[0;32mI (1240) tools: Registered tool: list_dir[0m
+[0;32mI (1240) tools: Registered tool: cron_add[0m
+[0;32mI (1240) tools: Registered tool: cron_list[0m
+[0;32mI (1240) tools: Registered tool: cron_remove[0m
+[0;32mI (1240) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1240) tools: Registered tool: gpio_write[0m
+[0;32mI (1240) tools: Registered tool: gpio_read[0m
+[0;32mI (1240) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1250) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1250) tools: Tool registry initialized[0m
+[0;32mI (1650) cron: No cron file found, starting fresh[0m
+[0;32mI (1650) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1650) agent: Agent loop initialized[0m
+[0;32mI (1650) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2640) cli: Serial CLI started
+[0;32mI (2640) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2650) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2650) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2690) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2690) wifi:enable tsf[0m
+[0;32mI (2690) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2690) wifi: Scanning nearby APs...[0m
+[0;32mI (5390) wifi: Found 12 APs:[0m
+[0;32mI (5390) wifi:   [1] SSID=mi2023 RSSI=-33 CH=6 Auth=3[0m
+[0;32mI (5390) wifi:   [2] SSID=CU_PZu7 RSSI=-50 CH=3 Auth=4[0m
+[0;32mI (5390) wifi:   [3] SSID=TP-LINK_9BBD98 RSSI=-66 CH=11 Auth=4[0m
+[0;32mI (5390) wifi:   [4] SSID=CU_Ug6m RSSI=-75 CH=1 Auth=3[0m
+[0;32mI (5390) wifi:   [5] SSID=Feng RSSI=-77 CH=10 Auth=4[0m
+[0;32mI (5390) wifi:   [6] SSID=AWA184 RSSI=-79 CH=13 Auth=4[0m
+[0;32mI (5390) wifi:   [7] SSID=141 RSSI=-82 CH=6 Auth=3[0m
+[0;32mI (5390) wifi:   [8] SSID=CU_2HFp RSSI=-83 CH=9 Auth=3[0m
+[0;32mI (5390) wifi:   [9] SSID= RSSI=-83 CH=11 Auth=3[0m
+[0;32mI (5390) wifi:   [10] SSID=666 RSSI=-84 CH=6 Auth=3[0m
+[0;32mI (5390) wifi:   [11] SSID=501 RSSI=-84 CH=11 Auth=3[0m
+[0;32mI (5390) wifi:   [12] SSID= RSSI=-85 CH=6 Auth=3[0m
+[0;32mI (5390) mimi: Waiting for WiFi connection...[0m
+[0;32mI (5400) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (5400) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (5410) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (5410) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (5410) wifi:state: run -> init (0x2a0)[0m
+[0;32mI (5430) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (5430) wifi: Disconnected (reason=2:AUTH_EXPIRE)[0m
+[0;33mW (5430) wifi: Disconnected, retry 1/10 in 1000ms[0m
+[0;33mW (8830) wifi: Disconnected (reason=205:CONNECTION_FAIL)[0m
+[0;33mW (8830) wifi: Disconnected, retry 2/10 in 2000ms[0m
+[0;32mI (10830) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10830) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (10840) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (10840) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (10870) wifi:connected with mi2023, aid = 2, channel 6, BW20, bssid = c2:af:81:ca:4d:a1[0m
+[0;32mI (10880) wifi:security: WPA2-PSK, phy: bgn, rssi: -43[0m
+[0;32mI (10880) wifi:pm start, type: 1[0m
+
+[0;32mI (10880) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (10880) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (10920) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (11950) esp_netif_handlers: sta ip: 192.168.3.80, mask: 255.255.255.0, gw: 192.168.3.1[0m
+[0;32mI (11950) wifi: Connected! IP: 192.168.3.80[0m
+[0;32mI (11950) mimi: WiFi connected: 192.168.3.80[0m
+[0;32mI (11950) tool_time: Fetching current time...[0m
+[0;32mI (11960) wifi:<ba-add>idx:0 (ifx:0, c2:af:81:ca:4d:a1), tid:0, ssn:2, winSize:64[0m
+[0;32mI (13180) wifi:<ba-add>idx:1 (ifx:0, c2:af:81:ca:4d:a1), tid:5, ssn:0, winSize:64[0m
+[1;31mE (22290) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (22290) esp-tls: Failed to open new connection[0m
+[1;31mE (22290) transport_base: Failed to open a new connection[0m
+[1;31mE (22290) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (22290) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (22290) mimi: Time sync attempt 1/5 failed, retrying...[0m
+[0;32mI (24290) tool_time: Fetching current time...[0m
+[1;31mE (34300) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (34300) esp-tls: Failed to open new connection[0m
+[1;31mE (34300) transport_base: Failed to open a new connection[0m
+[1;31mE (34300) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (34300) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (34300) mimi: Time sync attempt 2/5 failed, retrying...[0m
+[0;32mI (36300) tool_time: Fetching current time...[0m
+[1;31mE (46310) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (46310) esp-tls: Failed to open new connection[0m
+[1;31mE (46310) transport_base: Failed to open a new connection[0m
+[1;31mE (46310) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (46310) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (46310) mimi: Time sync attempt 3/5 failed, retrying...[0m
+[0;32mI (48310) tool_time: Fetching current time...[0m
+[1;31mE (58320) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (58320) esp-tls: Failed to open new connection[0m
+[1;31mE (58320) transport_base: Failed to open a new connection[0m
+[1;31mE (58320) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (58320) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (58320) mimi: Time sync attempt 4/5 failed, retrying...[0m
+[0;32mI (60320) tool_time: Fetching current time...[0m
+[1;31mE (70340) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (70340) esp-tls: Failed to open new connection[0m
+[1;31mE (70340) transport_base: Failed to open a new connection[0m
+[1;31mE (70340) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (70340) tool_time: Error: failed to fetch time (ESP_ERR_HTTP_CONNECT)[0m
+[0;33mW (70340) mimi: Time sync attempt 5/5 failed, retrying...[0m
+[0;33mW (72340) mimi: Time sync still invalid; LLM TLS may fail until clock is corrected[0m
+[0;32mI (72340) onboard: ========================================[0m
+[0;32mI (72340) onboard:   Starting WiFi Configuration Portal[0m
+[0;32mI (72340) onboard: ========================================[0m
+[0;32mI (72340) wifi:mode : sta (a0:85:e3:f0:7f:24) + softAP (a0:85:e3:f0:7f:25)[0m
+[0;32mI (72340) wifi:Total power save buffer number: 16[0m
+[0;32mI (72340) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72340) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72350) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72350) wifi:Total power save buffer number: 16[0m
+[0;32mI (

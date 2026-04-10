@@ -1,0 +1,7 @@
+Command: /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/tools/idf_monitor.py -p /dev/cu.usbmodem1201 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /Users/c/Code/mimiclaw/build_check/mimiclaw.elf /Users/c/Code/mimiclaw/build_check/bootloader/bootloader.elf -m '/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python' '/Users/c/.espressif/esp-idf-v5.5.2/tools/idf.py' '-B' 'build_check' '-p' '/dev/cu.usbmodem1201'
+[0;33m--- esp-idf-monitor 1.9.0 on /dev/cu.usbmodem1201 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0m--- 0x4037a06a: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8948: [0;33mcall_start_cpu0[0m[0m at [0;32m/Users/c/.espressif/esp-idf-v5.5.2/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m25[0m
+[0m

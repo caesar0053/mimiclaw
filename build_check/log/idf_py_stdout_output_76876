@@ -1,0 +1,20 @@
+Command: ninja flash
+[1/6] cd /Users/c/Code/mimiclaw/build_check/esp-idf/esptool_py && /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/c/Code/mimiclaw/build_check/partition_table/partition-table.bin /Users/c/Code/mimiclaw/build_check/mimiclaw.bin
+mimiclaw.bin binary size 0x121c40 bytes. Smallest app partition is 0x200000 bytes. 0xde3c0 bytes (43%) free.
+[2/6] Performing build step for 'bootloader'
+[1/1] cd /Users/c/Code/mimiclaw/build_check/bootloader/esp-idf/esptool_py && /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /Users/c/Code/mimiclaw/build_check/bootloader/bootloader.bin
+Bootloader binary size 0x57e0 bytes. 0x2820 bytes (31%) free.
+[3/6] No install step for 'bootloader'
+[4/6] Completed 'bootloader'
+[5/6] cd /Users/c/Code/mimiclaw/build_check && /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/components/spiffs/spiffsgen.py 0xbd0000 /Users/c/Code/mimiclaw/spiffs_data /Users/c/Code/mimiclaw/build_check/spiffs.bin --page-size=256 --obj-name-len=64 --meta-len=4 --use-magic --use-magic-len
+[5/6] cd /Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py && /opt/homebrew/bin/cmake -D IDF_PATH=/Users/c/.espressif/esp-idf-v5.5.2 -D "SERIAL_TOOL=/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python;;/Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py/esptool/esptool.py;--chip;esp32s3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/Users/c/Code/mimiclaw/build_check -P /Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32s3 -p /dev/cu.usbmodem1201 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x20000 mimiclaw.bin 0x8000 partition_table/partition-table.bin 0xf000 ota_data_initial.bin 0x420000 spiffs.bin
+esptool.py v4.12.dev1
+Serial port /dev/cu.usbmodem1201
+
+A fatal error occurred: Could not open /dev/cu.usbmodem1201, the port is busy or doesn't exist.
+([Errno 35] Could not exclusively lock port /dev/cu.usbmodem1201: [Errno 35] Resource temporarily unavailable)
+
+FAILED: [code=1] CMakeFiles/flash /Users/c/Code/mimiclaw/build_check/CMakeFiles/flash 
+cd /Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py && /opt/homebrew/bin/cmake -D IDF_PATH=/Users/c/.espressif/esp-idf-v5.5.2 -D "SERIAL_TOOL=/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python;;/Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py/esptool/esptool.py;--chip;esp32s3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/Users/c/Code/mimiclaw/build_check -P /Users/c/.espressif/esp-idf-v5.5.2/components/esptool_py/run_serial_tool.cmake
+ninja: build stopped: subcommand failed.

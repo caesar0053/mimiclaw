@@ -1,0 +1,6 @@
+Command: /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/tools/idf_monitor.py -p /dev/cu.usbmodem1201 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /Users/c/Code/mimiclaw/build_check/mimiclaw.elf /Users/c/Code/mimiclaw/build_check/bootloader/bootloader.elf -m '/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python' '/Users/c/.espressif/esp-idf-v5.5.2/tools/idf.py' '-B' 'build_check' '-p' '/dev/cu.usbmodem1201'
+[0;33m--- esp-idf-monitor 1.9.0 on /dev/cu.usbmodem1201 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0;33m--- Connection to /dev/cu.usbmodem1201 failed. Available ports:
+--- /dev/cu.usbmodem1201[0m
+[0m

@@ -1,0 +1,825 @@
+Command: /Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python /Users/c/.espressif/esp-idf-v5.5.2/tools/idf_monitor.py -p /dev/cu.usbmodem1201 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /Users/c/Code/mimiclaw/build_check/mimiclaw.elf /Users/c/Code/mimiclaw/build_check/bootloader/bootloader.elf -m '/Users/c/.espressif/python_env/idf5.5_py3.14_env/bin/python' '/Users/c/.espressif/esp-idf-v5.5.2/tools/idf.py' '-B' 'build_check' '-p' '/dev/cu.usbmodem1201'
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037a06a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (25) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (26) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (26) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (27) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (27) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (28) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (29) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (29) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (29) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e748h (255816) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e770 vaddr=3fc9d200 size=018a8h (  6312) load[0m
+[0;32mI (70) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c518ch (807308) map[0m
+[0;32mI (190) esp_image: segment 3: paddr=001251b4 vaddr=3fc9eaa8 size=03864h ( 14436) load[0m
+[0;32mI (193) esp_image: segment 4: paddr=00128a20 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (213) esp_image: segment 5: paddr=00141be4 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (223) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (223) boot: Disabling RNG early entropy source...[0m
+[0;32mI (224) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (224) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (224) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (225) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (225) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (225) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (225) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (225) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (226) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (226) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (226) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (226) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (227) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (227) esp_psram: Speed: 80MHz[0m
+[0;32mI (228) cpu_start: Multicore app[0m
+[0;32mI (236) cpu_start: Pro cpu start user code[0m
+[0;32mI (236) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (237) app_init: Application information:[0m
+[0;32mI (237) app_init: Project name:     mimiclaw[0m
+[0;32mI (237) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (237) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (237) app_init: ELF file SHA256:  e5ef5c381...[0m
+[0;32mI (237) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (237) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (237) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (238) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (238) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (238) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (238) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (238) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (239) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (240) spi_flash: flash io: qio[0m
+[0;32mI (240) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (240) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (241) main_task: Started on CPU0[0m
+[0;32mI (251) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (251) main_task: Calling app_main()[0m
+[0;32mI (251) mimi: ========================================[0m
+[0;32mI (251) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (251) mimi: ========================================[0m
+[0;32mI (251) mimi: Internal free: 302015 bytes[0m
+[0;32mI (251) mimi: PSRAM free:    8386192 bytes[0m
+[0;33mW (251) mimi: System time adjusted to firmware build time to satisfy TLS checks[0m
+[0;32mI (881) mimi: SPIFFS: total=11378081, used=7028[0m
+[0;32mI (881) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (881) memory: Memory store initialized at /spiffs[0m
+[0;32mI (881) skills: Initializing skills system[0m
+[0;32mI (1221) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1221) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1221) pp: pp rom version: e7ae62f[0m
+[0;32mI (1221) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1231) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1231) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1241) wifi:wifi certification version: v7.0[0m
+[0;32mI (1241) wifi:config NVS flash: enabled[0m
+[0;32mI (1241) wifi:config nano formatting: disabled[0m
+[0;32mI (1241) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1241) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1241) wifi:Init management short buffer num: 32[0m
+[0;32mI (1241) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1241) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1241) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1241) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1241) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1241) wifi_init: rx ba win: 3[0m
+[0;32mI (1241) wifi_init: accept mbox: 6[0m
+[0;32mI (1241) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1241) wifi_init: udp mbox: 6[0m
+[0;32mI (1241) wifi_init: tcp mbox: 6[0m
+[0;32mI (1241) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1241) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1241) wifi_init: tcp mss: 1440[0m
+[0;32mI (1241) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1241) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1241) wifi: WiFi manager initialized[0m
+[0;33mW (1241) llm: Provider auto-switched to openrouter (model/key suggests OpenRouter). You can override via CLI: set_model_provider anthropic|openai|openrouter[0m
+[0;32mI (1241) llm: LLM proxy initialized (provider: openrouter, model: minimax/minimax-m2.5:free)[0m
+[0;33mW (1241) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1241) tools: Registered tool: web_search[0m
+[0;32mI (1241) tools: Registered tool: get_current_time[0m
+[0;32mI (1241) tools: Registered tool: read_file[0m
+[0;32mI (1241) tools: Registered tool: write_file[0m
+[0;32mI (1241) tools: Registered tool: edit_file[0m
+[0;32mI (1241) tools: Registered tool: list_dir[0m
+[0;32mI (1241) tools: Registered tool: cron_add[0m
+[0;32mI (1241) tools: Registered tool: cron_list[0m
+[0;32mI (1241) tools: Registered tool: cron_remove[0m
+[0;32mI (1241) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1241) tools: Registered tool: gpio_write[0m
+[0;32mI (1241) tools: Registered tool: gpio_read[0m
+[0;32mI (1241) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1251) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1251) tools: Tool registry initialized[0m
+[0;32mI (1651) cron: No cron file found, starting fresh[0m
+[0;32mI (1651) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1651) agent: Agent loop initialized[0m
+[0;32mI (1651) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2661) cli: Serial CLI started
+[0;32mI (2661) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2671) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2671) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2711) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2711) wifi:enable tsf[0m
+[0;32mI (2711) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2711) wifi: Scanning nearby APs...[0m
+set_proxy 192.168.3.72 7897 socks5
+Proxy set. Restart to apply.
+mimi>  restart
+Restarting...
+[0;32mI (4881) wifi:flush txq[0m
+[0;32mI (4881) wifi:stop sw txq[0m
+[0;32mI (4881) wifi:lmac stop hw txq[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037a06a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x173c
+load:0x403c8700,len:0xe80
+load:0x403cb700,len:0x31cc
+entry 0x403c8948
+[0;32mI (24) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Apr  9 2026 18:27:33[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (27) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (27) boot:  3 ota_0            OTA app          00 10 00020000 00200000[0m
+[0;32mI (28) boot:  4 ota_1            OTA app          00 11 00220000 00200000[0m
+[0;32mI (28) boot:  5 spiffs           Unknown data     01 82 00420000 00bd0000[0m
+[0;32mI (29) boot:  6 coredump         Unknown data     01 03 00ff0000 00010000[0m
+[0;32mI (29) boot: End of partition table[0m
+[0;32mI (29) esp_image: segment 0: paddr=00020020 vaddr=3c0d0020 size=3e748h (255816) map[0m
+[0;32mI (68) esp_image: segment 1: paddr=0005e770 vaddr=3fc9d200 size=018a8h (  6312) load[0m
+[0;32mI (70) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=c518ch (807308) map[0m
+[0;32mI (190) esp_image: segment 3: paddr=001251b4 vaddr=3fc9eaa8 size=03864h ( 14436) load[0m
+[0;32mI (193) esp_image: segment 4: paddr=00128a20 vaddr=40374000 size=191bch (102844) load[0m
+[0;32mI (213) esp_image: segment 5: paddr=00141be4 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (223) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (224) boot: Disabling RNG early entropy source...[0m
+[0;32mI (225) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (225) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (225) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (225) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (225) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (226) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (226) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (226) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (226) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (226) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (227) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (227) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (228) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (228) esp_psram: Speed: 80MHz[0m
+[0;32mI (228) cpu_start: Multicore app[0m
+[0;32mI (237) cpu_start: Pro cpu start user code[0m
+[0;32mI (237) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (237) app_init: Application information:[0m
+[0;32mI (237) app_init: Project name:     mimiclaw[0m
+[0;32mI (237) app_init: App version:      bb10ea0-dirty[0m
+[0;32mI (238) app_init: Compile time:     Apr  9 2026 18:27:25[0m
+[0;32mI (238) app_init: ELF file SHA256:  e5ef5c381...[0m
+[0;32mI (238) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (238) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (238) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (238) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (239) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (239) heap_init: At 3FCA90C8 len 00040648 (257 KiB): RAM[0m
+[0;32mI (239) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (239) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (239) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (239) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (240) spi_flash: flash io: qio[0m
+[0;32mI (241) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (241) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (242) main_task: Started on CPU0[0m
+[0;32mI (252) esp_psram: Reserving pool of 96K of internal memory for DMA/internal allocations[0m
+[0;32mI (252) main_task: Calling app_main()[0m
+[0;32mI (252) mimi: ========================================[0m
+[0;32mI (252) mimi:   MimiClaw - ESP32-S3 AI Agent[0m
+[0;32mI (252) mimi: ========================================[0m
+[0;32mI (252) mimi: Internal free: 302015 bytes[0m
+[0;32mI (252) mimi: PSRAM free:    8386192 bytes[0m
+[0;32mI (882) mimi: SPIFFS: total=11378081, used=7028[0m
+[0;32mI (882) bus: Message bus initialized (queue depth 16)[0m
+[0;32mI (882) memory: Memory store initialized at /spiffs[0m
+[0;32mI (882) skills: Initializing skills system[0m
+[0;32mI (1222) skills: Skills system ready (4 skills on SPIFFS)[0m
+[0;32mI (1222) session: Session manager initialized at /spiffs/sessions[0m
+[0;32mI (1222) pp: pp rom version: e7ae62f[0m
+[0;32mI (1222) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1232) wifi:wifi driver task: 3fceec24, prio:23, stack:6656, core=0[0m
+[0;32mI (1232) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (1242) wifi:wifi certification version: v7.0[0m
+[0;32mI (1242) wifi:config NVS flash: enabled[0m
+[0;32mI (1242) wifi:config nano formatting: disabled[0m
+[0;32mI (1242) wifi:Init data frame dynamic rx buffer num: 6[0m
+[0;32mI (1242) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1242) wifi:Init management short buffer num: 32[0m
+[0;32mI (1242) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1242) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1242) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1242) wifi:Init static rx buffer num: 3[0m
+[0;32mI (1242) wifi:Init dynamic rx buffer num: 6[0m
+[0;32mI (1242) wifi_init: rx ba win: 3[0m
+[0;32mI (1242) wifi_init: accept mbox: 6[0m
+[0;32mI (1242) wifi_init: tcpip mbox: 16[0m
+[0;32mI (1242) wifi_init: udp mbox: 6[0m
+[0;32mI (1242) wifi_init: tcp mbox: 6[0m
+[0;32mI (1242) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1242) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1242) wifi_init: tcp mss: 1440[0m
+[0;32mI (1242) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1242) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1242) wifi: WiFi manager initialized[0m
+[0;33mW (1242) llm: Provider auto-switched to openrouter (model/key suggests OpenRouter). You can override via CLI: set_model_provider anthropic|openai|openrouter[0m
+[0;32mI (1242) llm: LLM proxy initialized (provider: openrouter, model: minimax/minimax-m2.5:free)[0m
+[0;33mW (1242) web_search: No search API key. Use CLI: set_search_key or set_tavily_key[0m
+[0;32mI (1242) tools: Registered tool: web_search[0m
+[0;32mI (1242) tools: Registered tool: get_current_time[0m
+[0;32mI (1242) tools: Registered tool: read_file[0m
+[0;32mI (1242) tools: Registered tool: write_file[0m
+[0;32mI (1242) tools: Registered tool: edit_file[0m
+[0;32mI (1242) tools: Registered tool: list_dir[0m
+[0;32mI (1242) tools: Registered tool: cron_add[0m
+[0;32mI (1242) tools: Registered tool: cron_list[0m
+[0;32mI (1242) tools: Registered tool: cron_remove[0m
+[0;32mI (1242) tool_gpio: GPIO tool initialized (pin range 1-21)[0m
+[0;32mI (1242) tools: Registered tool: gpio_write[0m
+[0;32mI (1242) tools: Registered tool: gpio_read[0m
+[0;32mI (1242) tools: Registered tool: gpio_read_all[0m
+[0;32mI (1252) tools: Tools JSON built (12 tools)[0m
+[0;32mI (1252) tools: Tool registry initialized[0m
+[0;32mI (1652) cron: No cron file found, starting fresh[0m
+[0;32mI (1652) heartbeat: Heartbeat service initialized (file: /spiffs/HEARTBEAT.md, interval: 1800s)[0m
+[0;32mI (1652) agent: Agent loop initialized[0m
+[0;32mI (1652) feishu: Feishu credentials loaded (app_id=cli_a947...)[0m
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+mimi>  I (2662) cli: Serial CLI started
+[0;32mI (2662) wifi: Connecting to SSID: mi2023[0m
+[0;33mW (2662) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2662) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (2712) wifi:mode : sta (a0:85:e3:f0:7f:24)[0m
+[0;32mI (2712) wifi:enable tsf[0m
+[0;32mI (2712) mimi: Scanning nearby APs on boot...[0m
+[0;32mI (2712) wifi: Scanning nearby APs...[0m
+[0;32mI (5412) wifi: Found 12 APs:[0m
+[0;32mI (5412) wifi:   [1] SSID=mi2023 RSSI=-43 CH=6 Auth=3[0m
+[0;32mI (5412) wifi:   [2] SSID=CU_PZu7 RSSI=-52 CH=4 Auth=4[0m
+[0;32mI (5412) wifi:   [3] SSID=TP-LINK_9BBD98 RSSI=-64 CH=11 Auth=4[0m
+[0;32mI (5412) wifi:   [4] SSID=CU_Ug6m RSSI=-70 CH=8 Auth=3[0m
+[0;32mI (5412) wifi:   [5] SSID=AWA184 RSSI=-74 CH=13 Auth=4[0m
+[0;32mI (5412) wifi:   [6] SSID=CMCC-ECen RSSI=-77 CH=1 Auth=4[0m
+[0;32mI (5412) wifi:   [7] SSID=501 RSSI=-78 CH=11 Auth=3[0m
+[0;32mI (5412) wifi:   [8] SSID= RSSI=-78 CH=11 Auth=3[0m
+[0;32mI (5412) wifi:   [9] SSID=CU_SFbc RSSI=-83 CH=3 Auth=3[0m
+[0;32mI (5412) wifi:   [10] SSID=CU_2HFp RSSI=-83 CH=9 Auth=3[0m
+[0;32mI (5412) wifi:   [11] SSID=HUAWEI-10P3VK RSSI=-88 CH=1 Auth=3[0m
+[0;32mI (5412) wifi:   [12] SSID=CCCCCCCCCCCCC RSSI=-88 CH=1 Auth=3[0m
+[0;32mI (5422) mimi: Waiting for WiFi connection...[0m
+[0;32mI (5422) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (5422) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (5432) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (5432) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (5442) wifi:state: run -> init (0x2a0)[0m
+[0;32mI (5452) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (5452) wifi: Disconnected (reason=2:AUTH_EXPIRE)[0m
+[0;33mW (5452) wifi: Disconnected, retry 1/10 in 1000ms[0m
+[0;33mW (8852) wifi: Disconnected (reason=205:CONNECTION_FAIL)[0m
+[0;33mW (8852) wifi: Disconnected, retry 2/10 in 2000ms[0m
+[0;32mI (10852) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10852) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (10862) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (10862) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (10902) wifi:connected with mi2023, aid = 2, channel 6, BW20, bssid = c2:af:81:ca:4d:a1[0m
+[0;32mI (10902) wifi:security: WPA2-PSK, phy: bgn, rssi: -43[0m
+[0;32mI (10902) wifi:pm start, type: 1[0m
+
+[0;32mI (10902) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (10902) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (10992) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (11982) esp_netif_handlers: sta ip: 192.168.3.80, mask: 255.255.255.0, gw: 192.168.3.1[0m
+[0;32mI (11982) wifi: Connected! IP: 192.168.3.80[0m
+[0;32mI (11982) mimi: WiFi connected: 192.168.3.80[0m
+[0;32mI (11982) tool_time: Fetching current time...[0m
+[0;32mI (12002) wifi:<ba-add>idx:0 (ifx:0, c2:af:81:ca:4d:a1), tid:0, ssn:2, winSize:64[0m
+[0;32mI (14382) tool_time: Time: 2026-04-09 07:59:30 PDT (Thursday)[0m
+[0;32mI (14382) mimi: System time synced: 2026-04-09 07:59:30 PDT (Thursday)[0m
+[0;32mI (14382) onboard: ========================================[0m
+[0;32mI (14382) onboard:   Starting WiFi Configuration Portal[0m
+[0;32mI (14382) onboard: ========================================[0m
+[0;32mI (14382) wifi:mode : sta (a0:85:e3:f0:7f:24) + softAP (a0:85:e3:f0:7f:25)[0m
+[0;32mI (14382) wifi:Total power save buffer number: 16[0m
+[0;32mI (14382) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (14382) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (14392) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (14392) wifi:Total power save buffer number: 16[0m
+[0;32mI (14392) onboard: Soft AP started: MimiClaw-7F25 (open)[0m
+[0;32mI (14392) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (14402) onboard: HTTP server started on port 80[0m
+[0;32mI (14402) onboard: Connect to MimiClaw-XXXX WiFi, then open http://192.168.4.1[0m
+[0;32mI (14402) onboard: Local admin portal stays available while STA is connected[0m
+[0;32mI (14402) mimi: Outbound dispatch started[0m
+[0;32mI (14402) agent: agent_loop task created with stack=24576 bytes[0m
+[0;32mI (14402) agent: Agent loop started on core 1[0m
+[0;32mI (14402) feishu: Feishu WebSocket mode enabled[0m
+[0;32mI (14402) cron: Cron service started (0 jobs, check every 60s)[0m
+[0;32mI (14402) heartbeat: Heartbeat started (every 30 min)[0m
+[0;32mI (14412) ws: WebSocket server started on port 18789[0m
+[0;32mI (14412) mimi: All services started![0m
+[0;32mI (14412) mimi: MimiClaw ready. Type 'help' for CLI commands.[0m
+[0;32mI (14412) main_task: Returned from app_main()[0m
+[0;32mI (25442) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (25442) websocket_client: Started[0m
+[1;31mE (41922) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (41922) esp-tls: Failed to open new connection[0m
+[1;31mE (41922) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (41922) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (41922) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (41922) feishu: Feishu WS error event: type=0, code=0[0m
+[0;32mI (41932) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (41932) feishu: Feishu WS disconnected (total disconnects: 1, error_code: 1)[0m
+[0;33mW (41932) feishu: WS error details: type=1, code=0[0m
+[0;32mI (45612) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (45612) websocket_client: Started[0m
+[1;31mE (49402) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (49402) esp-tls: Failed to open new connection[0m
+[1;31mE (49402) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (49402) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (49402) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (49402) feishu: Feishu WS error event: type=0, code=0[0m
+[0;32mI (49402) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (49402) feishu: Feishu WS disconnected (total disconnects: 2, error_code: 1)[0m
+[0;33mW (49402) feishu: WS error details: type=1, code=0[0m
+[0;32mI (52992) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (52992) websocket_client: Started[0m
+[1;31mE (56362) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (56362) esp-tls: Failed to open new connection[0m
+[1;31mE (56362) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (56362) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (56362) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (56372) feishu: Feishu WS error event: type=0, code=0[0m
+[0;32mI (56372) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (56372) feishu: Feishu WS disconnected (total disconnects: 3, error_code: 1)[0m
+[0;33mW (56372) feishu: WS error details: type=1, code=0[0m
+[0;32mI (60052) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (60052) websocket_client: Started[0m
+[1;31mE (63532) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (63532) esp-tls: Failed to open new connection[0m
+[1;31mE (63532) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (63532) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (63532) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (63532) feishu: Feishu WS error event: type=0, code=0[0m
+[0;32mI (63532) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (63532) feishu: Feishu WS disconnected (total disconnects: 4, error_code: 1)[0m
+[0;33mW (63542) feishu: WS error details: type=1, code=0[0m
+[0;32mI (67222) feishu: WS config ready: service_id=33554678 ping=90000ms[0m
+[0;32mI (67222) websocket_client: Started[0m
+[1;31mE (69472) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (69472) esp-tls: Failed to open new connection[0m
+[1;31mE (69472) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (69472) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (69472) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (69472) feishu: Feishu WS error event: type=0, code=0[0m
+[0;32mI (69472) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (69472) feishu: Feishu WS disconnected (total disconnects: 5, error_code: 1)[0m
+[0;33mW (69472) feishu: WS error details: type=1, code=0[0m
+[1;31mE (78342) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (78342) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (78342) task_wdt: Tasks currently running:[0m
+[1;31mE (78342) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (78342) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (78342) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (86332) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (86332) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (86332) task_wdt: Tasks currently running:[0m
+[1;31mE (86332) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (86332) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (86332) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x40056433:0x3FCE4870 0x420217BD:0x3FCE4890 0x42022A24:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (91332) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (91332) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (91332) task_wdt: Tasks currently running:[0m
+[1;31mE (91332) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (91332) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (91332) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4850 0x4037F2FA:0x3FCE4860 0x4037FDE6:0x3FCE4880 0x42022B79:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (112342) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (112342) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (112342) task_wdt: Tasks currently running:[0m
+[1;31mE (112342) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (112342) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (112342) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037EDC4:0x3FCE4850 0x4037EE66:0x3FCE4890 0x42022767:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (128322) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (128322) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (128322) task_wdt: Tasks currently running:[0m
+[1;31mE (128322) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (128322) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (128322) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4850 0x4038171E:0x3FCE4860 0x4037FD73:0x3FCE4880 0x42022B79:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (154122) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (154122) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (154122) task_wdt: Tasks currently running:[0m
+[1;31mE (154122) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (154122) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (154122) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (161632) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (161632) esp-tls: Failed to open new connection[0m
+[1;31mE (161632) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (161632) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (161632) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (161632) feishu: Feishu WS error event: type=1, code=0[0m
+[0;32mI (161642) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (161642) feishu: Feishu WS disconnected (total disconnects: 6, error_code: 1)[0m
+[0;33mW (161642) feishu: WS error details: type=1, code=0[0m
+[1;31mE (174292) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (174292) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (174292) task_wdt: Tasks currently running:[0m
+[1;31mE (174292) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (174292) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (174292) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[0;32mI (175972) wifi:<ba-add>idx:1 (ifx:0, c2:af:81:ca:4d:a1), tid:6, ssn:0, winSize:64[0m
+[1;31mE (198262) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (198262) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (198262) task_wdt: Tasks currently running:[0m
+[1;31mE (198262) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (198262) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (198262) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4038171E:0x3FCE4830 0x4037E904:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (216282) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (216282) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (216282) task_wdt: Tasks currently running:[0m
+[1;31mE (216282) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (216282) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (216282) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4850 0x4037F2FA:0x3FCE4860 0x4037FDE6:0x3FCE4880 0x42022B79:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (221282) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (221282) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (221282) task_wdt: Tasks currently running:[0m
+[1;31mE (221282) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (221282) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (221282) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x42022A24:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (234202) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (234202) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (234202) task_wdt: Tasks currently running:[0m
+[1;31mE (234202) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (234202) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (234202) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (254712) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (254712) esp-tls: Failed to open new connection[0m
+[1;31mE (254722) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (254722) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (254722) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (254722) feishu: Feishu WS error event: type=1, code=0[0m
+[0;32mI (254722) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (254722) feishu: Feishu WS disconnected (total disconnects: 7, error_code: 1)[0m
+[0;33mW (254722) feishu: WS error details: type=1, code=0[0m
+[1;31mE (262262) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (262262) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (262262) task_wdt: Tasks currently running:[0m
+[1;31mE (262262) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (262262) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (262262) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (267262) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (267262) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (267262) task_wdt: Tasks currently running:[0m
+[1;31mE (267262) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (267262) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (267262) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037EDC4:0x3FCE4850 0x4037EE66:0x3FCE4890 0x42022767:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (274242) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (274242) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (274242) task_wdt: Tasks currently running:[0m
+[1;31mE (274242) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (274242) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (274242) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037EDC4:0x3FCE4850 0x4037EE66:0x3FCE4890 0x42022767:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (279242) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (279242) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (279242) task_wdt: Tasks currently running:[0m
+[1;31mE (279242) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (279242) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (279242) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037EDC4:0x3FCE4850 0x4037EE66:0x3FCE4890 0x42022767:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (284242) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (284242) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (284242) task_wdt: Tasks currently running:[0m
+[1;31mE (284242) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (284242) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (284242) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (292262) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (292262) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (292262) task_wdt: Tasks currently running:[0m
+[1;31mE (292262) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (292262) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (292262) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (297262) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (297262) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (297262) task_wdt: Tasks currently running:[0m
+[1;31mE (297262) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (297262) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (297262) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x40384433:0x3FCE4850 0x40376D7E:0x3FCE4870 0x420217B2:0x3FCE4890 0x42022A24:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (316332) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (316332) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (316332) task_wdt: Tasks currently running:[0m
+[1;31mE (316332) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (316332) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (316332) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x4037EE6D:0x3FCE4890 0x42022767:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (321332) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (321332) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (321332) task_wdt: Tasks currently running:[0m
+[1;31mE (321332) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (321332) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (321332) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (326332) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (326332) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (326332) task_wdt: Tasks currently running:[0m
+[1;31mE (326332) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (326332) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (326332) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (342342) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (342342) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (342342) task_wdt: Tasks currently running:[0m
+[1;31mE (342342) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (342342) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (342342) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (348322) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (348322) esp-tls: Failed to open new connection[0m
+[1;31mE (348322) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (348322) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (348322) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (348322) feishu: Feishu WS error event: type=1, code=0[0m
+[0;32mI (348322) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (348322) feishu: Feishu WS disconnected (total disconnects: 8, error_code: 1)[0m
+[0;33mW (348322) feishu: WS error details: type=1, code=0[0m
+[1;31mE (362722) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (362722) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (362722) task_wdt: Tasks currently running:[0m
+[1;31mE (362722) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (362722) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (362722) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x40384428:0x3FCE4850 0x40376D7E:0x3FCE4870 0x420217B2:0x3FCE4890 0x42022A24:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (369272) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (369272) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (369272) task_wdt: Tasks currently running:[0m
+[1;31mE (369272) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (369272) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (369272) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037EDC4:0x3FCE4850 0x4037EE66:0x3FCE4890 0x42022767:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (382282) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (382282) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (382282) task_wdt: Tasks currently running:[0m
+[1;31mE (382282) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (382282) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (382282) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (414332) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (414332) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (414332) task_wdt: Tasks currently running:[0m
+[1;31mE (414332) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (414332) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (414332) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (428252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (428252) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (428252) task_wdt: Tasks currently running:[0m
+[1;31mE (428252) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (428252) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (428252) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x40056557:0x3FCE4870 0x420217BD:0x3FCE4890 0x42022A24:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (438292) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (438292) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (438292) task_wdt: Tasks currently running:[0m
+[1;31mE (438292) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (438292) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (438292) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (441502) esp-tls-mbedtls: mbedtls_ssl_handshake returned -0x7280[0m
+[1;31mE (441502) esp-tls: Failed to open new connection[0m
+[1;31mE (441502) proxy: TLS handshake failed over proxy tunnel[0m
+[1;31mE (441502) transport_ws: Error connecting to host msg-frontier.feishu.cn:0[0m
+[1;31mE (441502) websocket_client: esp_transport_connect() failed with -1, esp_ws_handshake_status_code=0, errno=116[0m
+[1;31mE (441502) feishu: Feishu WS error event: type=1, code=0[0m
+[0;32mI (441502) websocket_client: Reconnect after 90000 ms[0m
+[0;33mW (441502) feishu: Feishu WS disconnected (total disconnects: 9, error_code: 1)[0m
+[0;33mW (441512) feishu: WS error details: type=1, code=0[0m
+[1;31mE (448332) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (448332) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (448332) task_wdt: Tasks currently running:[0m
+[1;31mE (448332) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (448332) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (448332) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (456312) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (456312) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (456312) task_wdt: Tasks currently running:[0m
+[1;31mE (456312) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (456312) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (456312) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x40384440:0x3FCE4850 0x40376D7E:0x3FCE4870 0x420217B2:0x3FCE4890 0x42022A24:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (462362) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (462362) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (462362) task_wdt: Tasks currently running:[0m
+[1;31mE (462362) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (462362) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (462362) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4850 0x4037F2FA:0x3FCE4860 0x4037FDE6:0x3FCE4880 0x42022B79:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (470342) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (470342) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (470342) task_wdt: Tasks currently running:[0m
+[1;31mE (470342) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (470342) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (470342) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (488262) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (488262) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (488262) task_wdt: Tasks currently running:[0m
+[1;31mE (488262) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (488262) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (488262) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (504342) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (504342) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (504342) task_wdt: Tasks currently running:[0m
+[1;31mE (504342) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (504342) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (504342) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037E9A3:0x3FCE4850 0x4037EA96:0x3FCE4890 0x42022A88:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
+[1;31mE (514272) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (514272) task_wdt:  - IDLE0 (CPU 0)[0m
+[1;31mE (514272) task_wdt: Tasks currently running:[0m
+[1;31mE (514272) task_wdt: CPU 0: websocket_task[0m
+[1;31mE (514272) task_wdt: CPU 1: IDLE1[0m
+[1;31mE (514272) task_wdt: Print CPU 0 (current core) backtrace[0m
+
+
+Backtrace: 0x420257FE:0x3FC9F570 0x42025C18:0x3FC9F590 0x40377355:0x3FC9F5C0 0x400559DD:0x3FCE4820 0x4037F2FA:0x3FCE4830 0x4037EDC4:0x3FCE4850 0x4037EE66:0x3FCE4890 0x42022767:0x3FCE48B0 0x4037EF7D:0x3FCE48E0
+
