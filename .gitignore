@@ -3,6 +3,7 @@ build/
 dist/
 tmp/
 releases/
+build_check/
 
 # ESP-IDF
 sdkconfig
